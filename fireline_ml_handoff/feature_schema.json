@@ -1,0 +1,38 @@
+{
+    "features": [
+        {
+            "name": "fuel_density",
+            "dtype": "float64",
+            "description": "Local fuel density value from terrain database",
+            "fallback_default": 0.55
+        },
+        {
+            "name": "moisture",
+            "dtype": "float64",
+            "description": "Local fuel moisture value",
+            "fallback_default": 0.24
+        },
+        {
+            "name": "slope_deg",
+            "dtype": "float64",
+            "description": "Terrain slope angle calculated from elevation delta",
+            "fallback_default": 0.0
+        },
+        {
+            "name": "wind_toward_target_ms",
+            "dtype": "float64",
+            "description": "Projected wind speed vector component toward target coordinate",
+            "fallback_default": 0.0
+        },
+        {
+            "name": "distance_m",
+            "dtype": "float64",
+            "description": "Orthogonal (100.0m) or diagonal (141.42m) distance between grid cells",
+            "fallback_default": 100.0
+        }
+    ],
+    "meta": {
+        "spatial_resolution_meters": 100,
+        "timestep_minutes": 10
+    }
+}

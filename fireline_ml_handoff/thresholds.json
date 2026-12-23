@@ -1,0 +1,12 @@
+{
+    "operating_thresholds": {
+        "default_prob_threshold": 0.5,
+        "validation_tuned_threshold": 0.5727
+    },
+    "verified_metrics": {
+        "model_b_baseline_pr_auc": 0.5546,
+        "model_b_temporal_holdout_pr_auc": 0.5607,
+        "model_b_temporal_holdout_roc_auc": 0.8311,
+        "model_b_temporal_holdout_brier_loss": 0.1505
+    }
+}
