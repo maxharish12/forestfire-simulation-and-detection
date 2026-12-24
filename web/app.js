@@ -1,3 +1,4 @@
+import { emberForecast, trials } from "./embers.js";
 import { highestRisk, mountInsights } from "./insights.js";
 import * as account from "./account.js";
 
@@ -645,7 +646,10 @@ async function cmd(action, params = {}) {
       toast("Wind updated. The forecast now uses the new direction and speed.");
     }
     if (["scenario", "reset", "clear"].includes(action)) {
-      $("sim-layer-select").value = "fire";
+      const spotting = run.c.spotting && !run.empty;
+      $("sim-layer-select").value = spotting ? "embers" : "fire";
+      if (spotting)
+        $("layer-prob-toggle").setAttribute("aria-checked", "false");
       $("track-wind").checked = false;
       chosen = highestRisk(run.frames.at(-1), run.c.origin);
       eventId = null;
@@ -653,6 +657,7 @@ async function cmd(action, params = {}) {
     }
     if (!["star", "compare", "ack", "alert", "pause"].includes(action))
       step = live();
+    if (["scenario", "reset"].includes(action) && emberLayer()) focusEmber();
     if (step === 18 || pendingPause) playing = false;
     syncStatus(true);
     if (action === "alert") $("alert-message-input").value = "";
@@ -793,6 +798,79 @@ function outlook(f = frame()) {
 function heat() {
   return ["outlook", "corridors"].includes($("sim-layer-select").value);
 }
+const emberLayer = () => $("sim-layer-select").value === "embers";
+const percent = (n) => (100 * n) / trials + "%";
+const emberColor = (n) =>
+  n >= trials * 0.2 ? "#713981" : n >= trials * 0.05 ? "#e18417" : "#f8d052";
+let cachedEmbers;
+function emberField() {
+  const f = frame();
+  const weather = { ...run.c, ...(f.wind ?? run.original) };
+  const key = [
+    f.t,
+    weather.speed,
+    weather.bearing,
+    weather.humidity,
+    weather.seed,
+    f.grid,
+  ].join("/");
+  if (cachedEmbers?.key !== key)
+    cachedEmbers = {
+      key,
+      weather,
+      ...emberForecast(f, weather, terrain.cells),
+    };
+  return cachedEmbers;
+}
+function focusEmber() {
+  const { peak } = emberField();
+  if (peak < 0) return;
+  chosen = peak;
+  const map = mapViews.sim?.map;
+  if (map && !map.getBounds().contains(at(peak))) map.panTo(at(peak));
+}
+function showEmbers() {
+  const active = emberLayer();
+  $("ember-toggle").setAttribute("aria-pressed", String(active));
+  show("ember-key", active);
+  text(
+    "explain-title",
+    active ? "Spread from nearby flames" : "Why this spread score?",
+  );
+  if (!active) return;
+  const { weather, peak, landing } = emberField();
+  const f = frame(),
+    count = f.spots?.length || 0;
+  text(
+    "ember-wind",
+    weather.speed
+      ? weather.speed + " m/s toward " + compass(weather.bearing)
+      : "Calm wind",
+  );
+  show("ember-peak", peak >= 0);
+  if (peak >= 0)
+    text(
+      "ember-peak",
+      "Highest landing chance · " + fmt(peak) + " · " + percent(landing[peak]),
+    );
+  const note = !f.grid.includes("1")
+    ? "No burning squares are releasing embers."
+    : !weather.speed
+      ? "There is no wind to carry embers downwind."
+      : peak < 0
+        ? "No long-range landings on unburned ground inside the map in these trials."
+        : "Select a coloured square to compare landing and ignition. A dashed line traces one possible flight.";
+  text("ember-note", note);
+  text(
+    "legend",
+    (run.c.spotting
+      ? "Spot fires enabled. " +
+        (count ? count + " new this step, outlined in white. " : "")
+      : "Preview only. To include spot fires, tick the ember option above and apply a new scenario. ") +
+      trials +
+      " trials over the next 10 simulated minutes. These estimates are for training only.",
+  );
+}
 function windUpdate(speed, bearing) {
   if (step !== live() || run.empty || step === 18 || busy) return;
   if (
@@ -835,6 +913,7 @@ function draw(id) {
     n = indexOf[name === "terrain" ? "elevation" : name];
   const projection = outlook(f);
   const ahead = (main && heat()) || (op && run.adaptive);
+  const embers = main && emberLayer() ? emberField() : null;
   const corridor = op || name === "corridors";
   ctx.clearRect(0, 0, 1024, 1024);
   for (let i = 0; i < 4096; i++) {
@@ -848,7 +927,14 @@ function draw(id) {
       ctx.fillRect(x, y, 16, 16);
     }
     if (!tr && (!ev || enabled("toggle-fire-risk"))) {
-      if (ahead) {
+      if (embers) {
+        const hits = embers.landing[i];
+        if (hits && !s) {
+          ctx.globalAlpha = 0.68 + 0.3 * Math.sqrt(hits / trials);
+          ctx.fillStyle = emberColor(hits);
+          ctx.fillRect(x, y, 16, 16);
+        }
+      } else if (ahead) {
         const pct = projection?.counts[i]?.[corridor ? 1 : 0] || 0;
         if (pct > 0 && !s) {
           ctx.globalAlpha = 0.28 + 0.62 * Math.sqrt(pct / 100);
@@ -893,6 +979,25 @@ function draw(id) {
   ctx.strokeStyle = "#285943aa";
   ctx.lineWidth = 3;
   ctx.strokeRect(0, 0, 1024, 1024);
+  if (embers) {
+    ctx.save();
+    ctx.strokeStyle = "#fff";
+    for (const [, j] of f.spots || [])
+      ctx.strokeRect(col(j) * 16 + 2, row(j) * 16 + 2, 12, 12);
+    const source = embers.source[chosen];
+    if (source >= 0) {
+      ctx.beginPath();
+      ctx.setLineDash([7, 5]);
+      ctx.moveTo(col(source) * 16 + 8, row(source) * 16 + 8);
+      ctx.lineTo(col(chosen) * 16 + 8, row(chosen) * 16 + 8);
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.strokeStyle = "#422149";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
   if (main) {
     ctx.lineWidth = 4;
     ctx.strokeStyle = "#151715";
@@ -1102,6 +1207,59 @@ function inspect() {
     $("inspector-prob-bar").style.width = (value || 0) + "%";
     $("inspector-prob-bar").style.background =
       value >= 60 ? "#c690db" : value >= 25 ? "#fb923c" : "#f4cb58";
+  }
+  show("ember-ignition", emberLayer());
+  if (emberLayer()) {
+    const { landing, ignition, source } = emberField();
+    const hits = landing[i],
+      starts = ignition[i],
+      from = source[i];
+    $("inspector-prob").previousElementSibling.textContent = "Ember landing";
+    text("inspector-prob", percent(hits));
+    $("inspector-prob-bar").style.width = percent(hits);
+    $("inspector-prob-bar").style.background =
+      hits >= trials * 0.2 ? "#dda6ef" : emberColor(hits);
+    text("ember-ignition", "Spot fire chance · " + percent(starts));
+    text(
+      "ember-mobile",
+      fmt(i) +
+        " · Landing " +
+        percent(hits) +
+        " · Spot fire " +
+        percent(starts) +
+        " ↓",
+    );
+    const jump = f.spots?.find(([, target]) => target === i);
+    const detail = jump
+      ? "A spot fire started here this step from " +
+        fmt(jump[0]) +
+        ", " +
+        meters(distance(jump[0], i)) +
+        " away."
+      : state === 3
+        ? "A firebreak blocks ignition here. Embers can fly over it."
+        : state
+          ? "This square cannot ignite again."
+          : !fu
+            ? "There is no fuel to ignite here."
+            : from < 0
+              ? "No long-range landings were sampled here."
+              : "One possible flight covers " +
+                meters(distance(from, i)) +
+                " from " +
+                fmt(from) +
+                ".";
+    text(
+      "why",
+      "In " +
+        trials +
+        " trials, embers landed here in " +
+        hits +
+        " and started a fire in " +
+        starts +
+        ". " +
+        detail,
+    );
   }
   $("inspector-state-badge").style.cssText =
     "background:" + colors[state] + ";color:" + (state ? "white" : "#171717");
@@ -1649,8 +1807,10 @@ function evaluation() {
   draw("eval-baseline");
   draw("eval-optimized");
 }
+const scenarioFields = ["origin", "speed", "bearing", "humidity", "seed"];
 function configure() {
-  for (const [k, v] of Object.entries(run.c)) $(k).value = v;
+  for (const k of scenarioFields) $(k).value = run.c[k];
+  $("spotting").checked = !!run.c.spotting;
   text(
     "summary",
     "Current scenario · Near " +
@@ -1663,7 +1823,8 @@ function configure() {
         : "Calm wind") +
       " · Humidity " +
       run.c.humidity +
-      "%",
+      "%" +
+      (run.c.spotting ? " · Spot fires enabled" : ""),
   );
 }
 function render() {
@@ -1817,6 +1978,7 @@ function render() {
           " ha. These are simulated outcomes.",
       );
   }
+  showEmbers();
   inspect();
   operations();
   draw("sim");
@@ -1909,8 +2071,9 @@ function setup() {
   $("configure").onsubmit = (e) => {
     e.preventDefault();
     const config = Object.fromEntries(
-      Object.keys(run.c).map((k) => [k, +$(k).value]),
+      scenarioFields.map((k) => [k, +$(k).value]),
     );
+    config.spotting = $("spotting").checked;
     dialog(
       "Start a new scenario?",
       "Current run, dispatches and drill messages will be replaced.",
@@ -2066,7 +2229,20 @@ function setup() {
     $("map-toggle-pan").classList.toggle("active-tab", drag.enabled());
     $("map-toggle-pan").setAttribute("aria-pressed", drag.enabled());
   });
+  on("ember-toggle", () => {
+    $("sim-layer-select").value = emberLayer() ? "fire" : "embers";
+    $("sim-layer-select").onchange();
+  });
+  on("ember-peak", () => {
+    focusEmber();
+    inspect();
+    draw("sim");
+  });
   $("sim-layer-select").onchange = async () => {
+    if (emberLayer()) {
+      $("layer-prob-toggle").setAttribute("aria-checked", "false");
+      focusEmber();
+    }
     if (heat()) {
       $("layer-prob-toggle").setAttribute("aria-checked", "false");
       if (!outlook() && step === live() && !run.empty) {
@@ -2080,7 +2256,7 @@ function setup() {
   $("layer-agents-toggle").setAttribute("aria-checked", "false");
   for (const b of all("[role=switch]"))
     b.onclick = () => {
-      if (b.id === "layer-prob-toggle" && heat())
+      if (b.id === "layer-prob-toggle" && (heat() || emberLayer()))
         $("sim-layer-select").value = "fire";
       b.setAttribute("aria-checked", !enabled(b.id));
       b.classList.add("is-squashing");

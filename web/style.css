@@ -793,3 +793,78 @@ nav a {
     font-size: 16px;
   }
 }
+
+/* Ember landing overlay, within the existing simulation map. */
+#settings #spotting {
+  accent-color: #285943;
+  vertical-align: middle;
+}
+#ember-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+}
+#ember-toggle span {
+  font-size: 18px;
+}
+#ember-toggle[aria-pressed="true"] {
+  background: #285943;
+  color: white;
+}
+#ember-key {
+  font:
+    13px/1.5 Inter,
+    sans-serif;
+  color: #242b26;
+  background: #f7f7ef;
+  border: 1px solid #d6d6ce;
+  border-radius: 4px;
+  padding: 12px;
+}
+#ember-key strong {
+  font:
+    700 17px/1.3 "Space Grotesk",
+    sans-serif;
+}
+.ember-row,
+.ember-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.ember-row {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.ember-scale span {
+  border-bottom: 5px solid #f8d052;
+}
+.ember-scale span:nth-child(2) {
+  border-color: #e18417;
+}
+.ember-scale span:last-child {
+  border-color: #713981;
+}
+#ember-ignition {
+  font:
+    600 15px/1.45 Inter,
+    sans-serif;
+  color: #ffe5a7;
+}
+#ember-mobile {
+  display: none;
+}
+@media (max-width: 1023px) {
+  #ember-mobile {
+    display: block;
+    margin-top: 8px;
+    font-weight: 600;
+    color: #285943;
+    text-decoration: underline;
+  }
+  #cell-inspector {
+    scroll-margin-top: 84px;
+  }
+}

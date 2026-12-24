@@ -175,6 +175,21 @@ try {
   assert.equal(shifted.run.frames[1].grid, planned.run.frames[1].grid);
   assert.deepEqual(second.run.frames[1].units, shifted.run.frames[1].units);
   console.log("PASS adaptive forecast, wind change and plan across sessions");
+  let spotted = await api(a, "command", {
+    action: "scenario",
+    config: { spotting: true },
+    version: second.version,
+  });
+  for (let t = 0; t < 3; t++)
+    spotted = await api(a, "command", {
+      action: "step",
+      version: spotted.version,
+    });
+  const replay = (await api(b, "state")).run;
+  assert.equal(replay.c.spotting, true);
+  assert(replay.frames[3].spots.length > 0);
+  assert.deepEqual(replay.frames[3].spots, spotted.run.frames[3].spots);
+  console.log("PASS ember setting and spot-fire history across sessions");
   await signOut(a.auth);
   await api(a, "state", null, 401);
   console.log("PASS command role, saved drill, sign out");

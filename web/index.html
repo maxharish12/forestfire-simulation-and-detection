@@ -416,6 +416,7 @@
     <span id="weather-note"></span>
     <button type="button" class="link" id="use-weather" disabled>Use current weather</button>
     <label><input type="checkbox" id="track-wind"> Follow Ooty wind in this tab</label>
+    <label><input type="checkbox" id="spotting"> Allow embers to start spot fires in the new scenario</label>
   </div>
   <form class="line" id="configure" aria-labelledby="prediction-title" aria-describedby="prediction-help">
     <label>Start cell<input id="origin" max="4095" min="0" required type="number"/></label>
@@ -516,6 +517,7 @@
 <label class="font-label text-label-sm uppercase text-on-surface-muted" for="sim-layer-select">Map layer</label>
 <select class="bg-surface border border-border-strong rounded-sm font-body text-body-sm px-sm py-xs text-on-surface" id="sim-layer-select">
 <option value="fire">Fire Activity</option>
+<option value="embers">Ember landing probability</option>
 <option value="outlook">Next 2 hours · 100 runs</option>
 <option value="corridors">Spread corridors</option>
 <option value="terrain">Composite Terrain</option>
@@ -524,6 +526,9 @@
 <option value="moisture">Fuel moisture</option>
 <option value="vulnerability">Vulnerability</option>
 </select>
+<button type="button" class="secondary" id="ember-toggle" aria-pressed="false" aria-controls="ember-key sim-canvas">
+<span class="material-symbols-outlined" aria-hidden="true">air</span> Ember spotting
+</button>
 <div class="inline-flex items-center gap-xs px-sm py-xs bg-surface border border-border rounded-sm">
 <span class="font-label text-label-sm uppercase text-on-surface">Firefighting crews</span>
 <button aria-checked="true" aria-label="Toggle firefighting units layer" class="squash-toggle-track" id="layer-agents-toggle" role="switch" type="button">
@@ -537,6 +542,20 @@
 </button>
 </div>
 </div>
+</div>
+<div id="ember-key" hidden>
+  <div class="ember-row">
+    <strong>Ember landing · Next 10 minutes</strong>
+    <span id="ember-wind"></span>
+  </div>
+  <div class="ember-row">
+    <div class="ember-scale" aria-label="Landing probability on unburned ground">
+      <span>&gt;0 to &lt;5%</span><span>5 to &lt;20%</span><span>20% or more</span>
+    </div>
+    <button class="link" id="ember-peak" type="button"></button>
+  </div>
+  <p id="ember-note"></p>
+  <a href="#cell-inspector" id="ember-mobile"></a>
 </div>
 <div class="relative bg-surface-secondary border border-border rounded overflow-hidden flex items-center justify-center">
 <div aria-label="Ooty sim map" class="map" id="sim-canvas" role="region"></div>
@@ -586,6 +605,7 @@
 <div class="w-full h-2 bg-surface-secondary/20 rounded-none overflow-hidden">
 <div class="h-full bg-fire" id="inspector-prob-bar" style="width: 64.2%;"></div>
 </div>
+<strong id="ember-ignition" hidden></strong>
 <p class="font-body text-body-sm text-dark-panel-muted"><span id="why"></span></p>
 </div>
 <div id="risk-explanation" role="region" aria-labelledby="explain-title">

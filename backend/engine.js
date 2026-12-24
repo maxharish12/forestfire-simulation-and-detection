@@ -1,3 +1,4 @@
+import { makeTransport } from "../web/embers.js";
 import {
   ensemble,
   proposals,
@@ -201,7 +202,19 @@ function burn(g, ages, c, t, edges) {
     }
   for (const [i, j, , p] of edges)
     if (g[j] === "0" && draw(c.seed, t, i, j) < p) out[j] = "1";
-  return [out.join(""), next];
+  const spots = [];
+  if (c.spotting) {
+    const emit = makeTransport(c, cells);
+    for (let i = 0; i < N; i++)
+      if (g[i] === "1")
+        emit(i, t, c.seed, (j, lit) => {
+          if (lit && out[j] === "0") {
+            out[j] = "1";
+            spots.push([i, j]);
+          }
+        });
+  }
+  return [out.join(""), next, spots];
 }
 export function forecast(
   r,
@@ -282,7 +295,8 @@ export function advance(r, cache = new Map(), measure = true) {
   move(r, f, g);
   const a = frontier(g, r.c, cache),
     b = frontier(old.base, r.c, cache);
-  [f.grid, f.age] = burn(g, f.age, r.c, f.t, a.edges);
+  [f.grid, f.age, f.spots] = burn(g, f.age, r.c, f.t, a.edges);
+  if (!f.spots.length) delete f.spots;
   [f.base, f.bAge] = burn([...old.base], f.bAge, r.c, f.t, b.edges);
   f.risk = frontier(f.grid, r.c, cache).risk;
   for (const u of f.units)

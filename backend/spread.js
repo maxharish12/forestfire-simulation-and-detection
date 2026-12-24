@@ -80,6 +80,10 @@ export function config(o = {}) {
     );
     c[k] = v;
   }
+  if (o.spotting !== undefined) {
+    ensure(typeof o.spotting === "boolean", "Check spot fire settings");
+    if (o.spotting) c.spotting = true;
+  }
   ensure(cells[c.origin][2] > 0, "Choose a location with vegetation");
   return c;
 }

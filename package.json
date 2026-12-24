@@ -10,7 +10,7 @@
     "build": "node build.mjs",
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
-    "test": "node settings-test.mjs && node test.mjs && node scenarios.mjs && node planner-test.mjs && node explanation-test.mjs",
+    "test": "node settings-test.mjs && node test.mjs && node scenarios.mjs && node planner-test.mjs && node explanation-test.mjs && node ember-test.mjs",
     "scenarios": "node scenarios.mjs",
     "setup": "node setup.mjs",
     "role": "node role.mjs",

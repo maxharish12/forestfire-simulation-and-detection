@@ -1,3 +1,4 @@
+import { makeTransport, trialSeed } from "../web/embers.js";
 // Forecasts keep prior firebreaks and the current age of every active cell.
 // Each sample shares its edge draws with that sample's proposed-line replay.
 import { N, around, dist, draw, edge, terrain } from "./spread.js";
@@ -8,6 +9,7 @@ export const samples = 100,
 const life = cells.map((x) => 2 + Math.round(2 * x[2]));
 
 export function ensemble(f, c, cache = new Map()) {
+  const emit = c.spotting && makeTransport(c, cells);
   const starts = [],
     blank = Uint8Array.from(f.grid, Number);
   for (let i = 0; i < N; i++) if (blank[i] === 1) starts.push(i);
@@ -22,7 +24,7 @@ export function ensemble(f, c, cache = new Map()) {
   const parent = new Int32Array(N),
     children = new Int32Array(N);
   function simulate(k, line, record) {
-    const seed = (c.seed + Math.imul(k + 1, 0x9e3779b1)) >>> 0;
+    const seed = trialSeed(c.seed, k);
     const g = blank.slice(),
       born = new Int16Array(N),
       hits = [];
@@ -32,27 +34,35 @@ export function ensemble(f, c, cache = new Map()) {
       if (line)
         for (const [j, eta] of line) if (eta === t && g[j] === 0) g[j] = 3;
       const next = [];
+      function ignite(i, j) {
+        g[j] = 1;
+        born[j] = t;
+        next.push(j);
+        hits.push(j);
+        if (record) {
+          parent[j] = i;
+          children[j] = 0;
+          const stats = (counts[j] ??= [0, 0, 0]);
+          stats[0]++;
+          if (!arrivals.has(j)) arrivals.set(j, new Uint8Array(horizon + 1));
+          arrivals.get(j)[t]++;
+        }
+      }
       // Fire lit at t starts spreading only at t+1. First successful incoming
       // edge claims the ignition, so a downstream path is never counted twice.
       for (const i of front) {
         for (const [, j, , p] of outgoing(i)) {
           if (g[j] !== 0 || draw(seed, f.t + t, i, j) >= p) continue;
-          g[j] = 1;
-          born[j] = t;
-          next.push(j);
-          hits.push(j);
-          if (record) {
-            parent[j] = i;
-            children[j] = 0;
-            const stats = (counts[j] ??= [0, 0, 0]);
-            stats[0]++;
-            if (!arrivals.has(j)) arrivals.set(j, new Uint8Array(horizon + 1));
-            arrivals.get(j)[t]++;
-          }
+          ignite(i, j);
         }
         if (t - born[i] < life[i]) next.push(i);
         else g[i] = 2;
       }
+      if (emit)
+        for (const i of front)
+          emit(i, f.t + t, seed, (j, lit) => {
+            if (lit && g[j] === 0) ignite(i, j);
+          });
       front = next;
     }
     if (record)
