@@ -101,3 +101,11 @@ Visible dashboards check the Esri VIIRS thermal hotspot layer and Open-Meteo cur
 - fireline_ml_handoff contains the original model and terrain. Python is only needed to regenerate model exports or rebuild geographic assets.
 - test.mjs and scenarios.mjs run the simulation checks. firebase-test.mjs runs a separate integration suite using only emulators.
 - web/licenses.txt includes the map and font credits. Firebase documentation for developers is available at [Authentication](https://firebase.google.com/docs/auth/web/password-auth), [Realtime Database](https://firebase.google.com/docs/database/web/read-and-write) and [Admin setup](https://firebase.google.com/docs/admin/setup).
+
+## Deploy on Vercel
+
+Use Node 24, the repository root, `npm run build` and the `dist` output directory. The Vercel function in `api/index.js` runs in Singapore. It uses the same simulation engine and authenticated workspace transactions as the local server. Only the files listed in `build.mjs` become public static assets.
+
+In the Fireline project settings, add `FIREBASE_SERVICE_ACCOUNT_JSON` as a **Sensitive** environment variable scoped to **Production**. Its value is the full JSON for the Fireline service account. Never commit the key, paste it into a support conversation, expose it to previews, or supply a Windows path to the hosted server. If the service account cannot read the registered app configuration, set `FIREBASE_WEB_API_KEY` for Production using the web app's public apiKey. Redeploy after any environment change. The server only passes the Firebase web configuration to browsers.
+
+Run `npm ci`, `npm run build`, `node hosted-test.mjs` and `npm test` before deploying. With the Firebase emulators running, `node firebase-test.mjs --hosted` tests the Vercel request handler against isolated demo accounts. Production sign-in and sync can be checked with the two-session test above. For automatic deployments, connect the repository under Project Settings → Git and select main as the production branch. Until Git is connected, deploy updates explicitly from the same project.

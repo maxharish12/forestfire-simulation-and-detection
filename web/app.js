@@ -516,6 +516,24 @@ async function init() {
       }
     } else await openApp();
   } catch (e) {
+    if (e.code === "workspace/unavailable") {
+      show("loading", false);
+      show("auth", true);
+      showAccountForms();
+      text(
+        "welcome",
+        "Sign-in is temporarily unavailable. Please refresh to try again.",
+      );
+      all("#auth input, #auth button, #auth [type=submit]").forEach(
+        (el) => (el.disabled = true),
+      );
+      const retry = document.createElement("button");
+      retry.className = "link";
+      retry.textContent = "Refresh";
+      retry.onclick = () => location.reload();
+      $("authnav").replaceChildren(retry);
+      return;
+    }
     text(
       "loading",
       "Cannot open your workspace. " +

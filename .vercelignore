@@ -1,0 +1,15 @@
+.git
+.env*
+.vercel
+*.log
+*.sqlite*
+*.db*
+*.pem
+admin.json
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+node_modules
+dist
+fireline_ml_handoff/*.pkl
+fireline_ml_handoff/*.joblib

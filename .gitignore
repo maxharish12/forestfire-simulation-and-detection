@@ -14,3 +14,5 @@ assets.json
 *service-account*.json
 *serviceAccount*.json
 *.pem
+.vercel
+admin.json

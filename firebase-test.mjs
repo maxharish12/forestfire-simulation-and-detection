@@ -18,6 +18,7 @@ import {
   get,
   set,
 } from "firebase/database";
+import { handle } from "./api/index.js";
 import { start } from "./server.mjs";
 const timeout = setTimeout(() => {
   console.error("Timed out. Start both emulators first.");
@@ -56,7 +57,7 @@ try {
     other = client();
   async function api(c, path, data, status = 200) {
     const token = await c.auth.currentUser?.getIdToken();
-    const result = await fetch(server.url + "/api/" + path, {
+    const request = new Request(server.url + "/api/" + path, {
       method: data ? "POST" : "GET",
       headers: {
         "x-fireline": "1",
@@ -64,6 +65,9 @@ try {
       },
       body: data ? JSON.stringify(data) : undefined,
     });
+    const result = process.argv.includes("--hosted")
+      ? await handle(request, () => server.cloud)
+      : await fetch(request);
     const out = await result.json();
     assert.equal(
       result.status,

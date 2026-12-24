@@ -25,7 +25,10 @@ let auth,
   authenticating = false;
 export async function initialize() {
   const response = await fetch("/api/config", { cache: "no-store" });
-  if (!response.ok) throw Error("Configuration unavailable.");
+  if (!response.ok)
+    throw Object.assign(Error("Configuration unavailable."), {
+      code: "workspace/unavailable",
+    });
   const { emulate, ...options } = await response.json();
   const fb = initializeApp(options);
   auth = getAuth(fb);
