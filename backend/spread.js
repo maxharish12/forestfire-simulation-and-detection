@@ -5,11 +5,7 @@ import geo from "./geo.json" with { type: "json" };
 export const terrain = { cells, geo, meta };
 const [roots, encoded] = forest;
 let view;
-export function predict(x) {
-  if (!view)
-    view = new DataView(
-      Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)).buffer,
-    );
+export function modelFields(x) {
   const fields = x.map((a, i) =>
     Math.fround(
       a == null ? [0.55, 0.24, 0, 0, 100][i] : i === 1 && a === 0 ? 1e-6 : a,
@@ -17,6 +13,17 @@ export function predict(x) {
   );
   if (!fields.every(Number.isFinite))
     throw Error("Invalid environmental input");
+  return fields;
+}
+export function modelNodes() {
+  view ??= new DataView(
+    Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)).buffer,
+  );
+  return view;
+}
+export function predict(x) {
+  modelNodes();
+  const fields = modelFields(x);
   let sum = 0;
   for (let i = 0; i < roots.length; i++) {
     let n = roots[i] * 12;

@@ -15,6 +15,7 @@ const routes = new Set([
   "me",
   "state",
   "terrain",
+  "explain",
   "command",
   "weather",
   "observations",

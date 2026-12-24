@@ -1,5 +1,5 @@
 from pathlib import Path
-import sys,json,struct,base64
+import sys,json,struct,base64,gzip
 import numpy as np,pandas as pd,sklearn
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root/'fireline_ml_handoff'))
@@ -17,13 +17,20 @@ assert np.isfinite(vals).all()
 (root/'backend/terrain.json').write_text(json.dumps(vals.tolist(),separators=(',',':')))
 blob=bytearray()
 roots=[]
+branches=bytearray()
 for t in m[-1].estimators_:
  tree=t.tree_
  roots.append(len(blob)//12)
  for j,k in enumerate(tree.feature):
+  # Preserve class-weighted training mass for the path-dependent SHAP baseline.
+  if k>=0:
+   left=tree.weighted_n_node_samples[tree.children_left[j]]
+   right_mass=tree.weighted_n_node_samples[tree.children_right[j]]
+   branches.extend(struct.pack('<d', left / (left + right_mass)))
   right=tree.children_right[j]-j if k>=0 else 0
   blob.extend(struct.pack('<i d',right*8+int(k) if k>=0 else -1,tree.threshold[j] if k>=0 else tree.value[j,0,1]))
 (root/'backend/trees.json').write_text(json.dumps([roots,base64.b64encode(blob).decode()]))
+(root/'backend/branches.json').write_text(json.dumps(base64.b64encode(gzip.compress(branches,mtime=0)).decode()))
 x=np.random.default_rng(42).uniform([0,0,-85,-12,100],[1,.5,85,12,141.42],(512,5)).tolist()+[[.55,.24,0,w,100] for w in [-10,0,10]]+[[.55,0,0,0,100],[None]*5]
 y=ml.predict_cell_spread(m,pd.DataFrame(x,columns=ml.FEATURE_COLUMNS))
 (root/'backend/check.json').write_text(json.dumps(list(zip(x,y))))

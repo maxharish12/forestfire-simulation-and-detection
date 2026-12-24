@@ -542,8 +542,9 @@
 <div aria-label="Ooty sim map" class="map" id="sim-canvas" role="region"></div>
 </div>
 <div class="line small"><span>Ooty · 6.4 km × 6.4 km · Simulated fire and terrain</span><button class="link" id="sat">Show satellite points</button></div><p class="small" id="satinfo"></p><p class="small" id="legend"></p>
+<a class="link insight-link" href="#risk-explanation">See why this cell is at risk &amp; test the wind ↓</a>
 </div>
-<aside class="lg:col-span-4 bg-surface-card border border-border-strong rounded p-lg flex flex-col gap-md">
+<aside id="cell-inspector" class="lg:col-span-4 bg-surface-card border border-border-strong rounded p-lg flex flex-col gap-md">
 <header class="flex items-center justify-between border-b border-border pb-sm flex-wrap">
 <div>
 <span class="font-label text-label-sm uppercase text-on-surface-muted">Selected location</span>
@@ -586,6 +587,38 @@
 <div class="h-full bg-fire" id="inspector-prob-bar" style="width: 64.2%;"></div>
 </div>
 <p class="font-body text-body-sm text-dark-panel-muted"><span id="why"></span></p>
+</div>
+<div id="risk-explanation" role="region" aria-labelledby="explain-title">
+  <div class="insight-head">
+    <h4 id="explain-title">Why this spread score?</h4>
+    <span class="shap-tag">SHAP</span>
+  </div>
+  <div id="explain-empty">
+    <p class="small" id="explain-note" role="status"></p>
+    <button type="button" class="link" id="explain-next" hidden></button>
+  </div>
+  <div id="explain-body" hidden>
+    <p class="edge-context">Fire path <b id="explain-path"></b> · Score out of 100</p>
+    <div class="insight-head score-line"><span>Model average <b id="explain-base"></b></span><span aria-hidden="true">→</span><span>This cell <b id="explain-score"></b></span></div>
+    <ol id="shap-bars" aria-label="SHAP contributions in score points, largest effect first"></ol>
+    <div class="impact-key"><span>− Lowers risk</span><span>+ Raises risk</span></div>
+    <p id="top-factor" class="small"></p>
+    <div class="wind-test">
+      <h4>What if the wind changes?</h4>
+      <p class="small">Try a different wind without changing the simulation.</p>
+      <div class="trial-fields">
+        <label>Wind speed<select id="try-speed"></select></label>
+        <label>Blows toward<select id="try-direction"></select></label>
+      </div>
+      <div class="trial-result" aria-live="polite" aria-atomic="true">
+        <div><span>Current</span><b id="current-value"></b><small id="current-label"></small></div>
+        <div><span>What if</span><b id="trial-value"></b><small id="trial-label"></small></div>
+        <strong id="trial-change"></strong>
+      </div>
+      <p class="small">Current wind · <span id="current-wind"></span> <span id="trial-source"></span></p>
+    </div>
+    <p class="edge-context">The model scores spread from the highest-risk burning neighbor. This is separate from the 100-run forecast.</p>
+  </div>
 </div>
 <div class="line"><span class="small" id="coords"></span><button aria-label="Save or unsave cell" class="material-symbols-outlined" id="star" title="Save or unsave cell">favorite</button></div><form class="line" id="find"><input aria-label="Cell ID or row and column" id="search" placeholder="Cell ID or row, col" required=""/><button class="link">Find</button></form><div class="small" id="saved"></div><button class="secondary" id="ignite">Use as starting point</button></aside>
 </div>

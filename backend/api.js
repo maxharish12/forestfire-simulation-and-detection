@@ -1,3 +1,4 @@
+import { explainCell } from "./explain.js";
 import {
   initial,
   forecast,
@@ -148,6 +149,22 @@ export async function service(req, db, identity, key) {
       if (stamp !== null && stamp === Number(since))
         return json({ version: stamp });
     }
+  }
+  if (path === "/api/explain") {
+    if (req.method !== "GET") return json({}, 405);
+    const query = new URL(req.url).searchParams;
+    const integer = (key) =>
+      /^\d{1,4}$/.test(query.get(key)) ? Number(query.get(key)) : -1;
+    const step = integer("step"),
+      cell = integer("cell");
+    if (cell < 0 || cell >= 4096 || step < 0 || step > limit)
+      return json({ error: "Select a valid cell and time step." }, 400);
+    const saved = await db.read(user);
+    if (!saved) return json({ error: "Open a workspace first." }, 404);
+    const result = explainCell(JSON.parse(saved.body).run, step, cell);
+    return result
+      ? json({ ...result, version: saved.version })
+      : json({ error: "Select unburned vegetation beside the fire." }, 409);
   }
   const row = await db.read(user);
   let w = row ? JSON.parse(row.body) : null,

@@ -96,6 +96,12 @@ try {
     version: 0,
   });
   assert.equal(init.role, "operator");
+  const explanation = await api(a, "explain?cell=1954&step=0");
+  assert.equal(explanation.version, 1);
+  assert.equal(explanation.contributions.length, 5);
+  assert.equal(explanation.score, init.run.frames[0].risk[1954]);
+  await api(other, "explain?cell=1954&step=0", null, 404);
+  console.log("PASS private, read-only cell explanations");
   assert.equal((await api(b, "me")).version, 1);
   assert.equal((await api(other, "me")).registered, false);
   await api(a, "command", { action: "dispatch", version: 1 }, 400);

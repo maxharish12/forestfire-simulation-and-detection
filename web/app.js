@@ -1,3 +1,4 @@
+import { highestRisk, mountInsights } from "./insights.js";
 import * as account from "./account.js";
 
 const $ = (id) => document.getElementById(id),
@@ -306,7 +307,8 @@ function receive(a) {
   if (!replay) step = live();
   if (changed) {
     if (!run.outlookOn && heat()) $("sim-layer-select").value = "fire";
-    chosen = run.c.origin;
+    if (a.run.frames.length <= 1 && !replay)
+      chosen = highestRisk(frame(), run.c.origin);
     configure();
     eventId = null;
   }
@@ -559,7 +561,7 @@ async function openApp(s) {
   run = s.run;
   version = s.version;
   step = live();
-  chosen = run.c.origin;
+  chosen = highestRisk(frame(), run.c.origin);
   show("auth", false);
   show("app", true);
   show("loading", false);
@@ -645,7 +647,7 @@ async function cmd(action, params = {}) {
     if (["scenario", "reset", "clear"].includes(action)) {
       $("sim-layer-select").value = "fire";
       $("track-wind").checked = false;
-      chosen = run.c.origin;
+      chosen = highestRisk(run.frames.at(-1), run.c.origin);
       eventId = null;
       configure();
     }
@@ -1017,6 +1019,18 @@ function jump(i) {
   inspect();
   draw("sim");
 }
+const showInsights = mountInsights({
+  api,
+  compass,
+  riskLabel,
+  select: (cell) => {
+    chosen = cell;
+    if (!mapViews.sim.map.getBounds().contains(at(cell)))
+      mapViews.sim.map.panTo(at(cell));
+    inspect();
+    draw("sim");
+  },
+});
 function inspect() {
   const i = chosen,
     [e, s, fu, m, v] = terrain.cells[i],
@@ -1107,6 +1121,7 @@ function inspect() {
     )
     .join("");
   $("ignite").disabled = fu <= 0;
+  showInsights(f, i, f.wind ?? run.original ?? run.c);
 }
 function fill(sel, vals) {
   all(sel).forEach((x, i) => (x.textContent = vals[i] ?? "—"));

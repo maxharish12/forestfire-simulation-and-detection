@@ -190,11 +190,15 @@ button:disabled {
 }
 #prediction-title {
   color: #202522;
-  font: 700 20px/1.25 "Space Grotesk", sans-serif;
+  font:
+    700 20px/1.25 "Space Grotesk",
+    sans-serif;
 }
 #prediction-help {
   margin-top: 6px;
-  font: 14px/1.55 Inter, sans-serif;
+  font:
+    14px/1.55 Inter,
+    sans-serif;
 }
 .prediction-weather {
   margin-top: 12px;
@@ -213,7 +217,8 @@ button:disabled {
     width: 100%;
     font-size: 16px;
   }
-  #configure label:has(#bearing), .prediction-actions {
+  #configure label:has(#bearing),
+  .prediction-actions {
     grid-column: 1 / -1;
   }
   .prediction-actions > button {
@@ -586,4 +591,205 @@ nav a {
   white-space: normal;
   min-width: 180px;
   max-width: 270px;
+}
+
+/* The explanation stays inside the existing location inspector. */
+#cell-inspector {
+  min-width: 0;
+}
+#risk-explanation {
+  border-top: 1px solid #d6d6ce;
+  padding-top: 14px;
+  scroll-margin-top: 84px;
+  color: #202522;
+  font:
+    13px/1.45 Inter,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#risk-explanation [hidden] {
+  display: none;
+}
+.insight-head,
+.impact-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+#risk-explanation h4 {
+  font:
+    700 17px/1.2 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.shap-tag {
+  background: #f9e6a7;
+  color: #403407;
+  font:
+    600 11px "JetBrains Mono",
+    monospace;
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+.edge-context,
+#explain-note,
+#explain-next {
+  margin-top: 8px;
+}
+.edge-context {
+  font-size: 12px;
+  color: #505850;
+}
+.score-line {
+  margin: 12px 0;
+  font-size: 12px;
+}
+.score-line b {
+  font:
+    700 16px "Space Grotesk",
+    sans-serif;
+}
+#shap-bars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#shap-bars li {
+  display: grid;
+  grid-template-columns: 8.4em minmax(40px, 1fr) 4.2em;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  font-size: 12px;
+}
+#shap-bars strong {
+  text-align: right;
+  font:
+    600 12px "JetBrains Mono",
+    monospace;
+}
+.impact-track {
+  height: 9px;
+  background: #eeeee9;
+  position: relative;
+}
+.impact-track::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: #6c746e;
+}
+.impact-track i {
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  background: #d9533f;
+}
+#risk-explanation [data-direction="down"],
+.impact-key span:first-child {
+  color: #285943;
+}
+#risk-explanation [data-direction="up"],
+.impact-key span:last-child {
+  color: #ab3421;
+}
+#shap-bars [data-direction="down"] i {
+  right: 50%;
+  left: auto;
+  background: #397358;
+}
+#shap-bars li > span:first-child {
+  color: #232a24;
+  font-weight: 500;
+}
+.impact-key {
+  font-size: 11px;
+  font-weight: 600;
+  margin: 5px 0 9px;
+}
+.wind-test {
+  background: #f1f5ef;
+  border: 1px solid #285943;
+  padding: 12px;
+  border-radius: 4px;
+  margin: 14px 0 8px;
+}
+.wind-test h4 {
+  color: #204d37;
+  margin: 0 0 4px;
+}
+.wind-test .small {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.trial-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.trial-fields label,
+.trial-result div > span {
+  font:
+    600 11px/1.5 Inter,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.trial-fields select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 4px;
+  margin-top: 3px;
+  border: 1px solid #202522;
+  border-radius: 3px;
+  background: white;
+  font:
+    13px/1.4 Inter,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.trial-result {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  border-top: 1px solid #afc2b3;
+  padding: 10px 0 5px;
+}
+.trial-result div:nth-child(2) {
+  border-left: 1px solid #afc2b3;
+}
+.trial-result b {
+  display: block;
+  font:
+    700 25px/1.1 "Space Grotesk",
+    sans-serif;
+}
+.trial-result small {
+  font-size: 12px;
+}
+#trial-change {
+  grid-column: 1/-1;
+  padding-top: 5px;
+  font-size: 14px;
+}
+.insight-link {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .insight-link {
+    display: block;
+  }
+  .trial-fields select {
+    min-height: 44px;
+    font-size: 16px;
+  }
 }
