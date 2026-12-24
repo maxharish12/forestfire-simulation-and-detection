@@ -107,7 +107,7 @@ dialog h2 {
 .link,
 #register label,
 .line label,
-summary {
+#summary {
   font: 600 12px/1.4 Inter;
   letter-spacing: 0.035em;
   text-transform: uppercase;
@@ -174,9 +174,52 @@ button:disabled {
   border-radius: 4px;
   background: white;
 }
-summary {
-  cursor: pointer;
+#summary {
   color: #285943;
+}
+.prediction-heading,
+.prediction-weather,
+.prediction-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.prediction-heading {
+  justify-content: space-between;
+}
+#prediction-title {
+  color: #202522;
+  font: 700 20px/1.25 "Space Grotesk", sans-serif;
+}
+#prediction-help {
+  margin-top: 6px;
+  font: 14px/1.55 Inter, sans-serif;
+}
+.prediction-weather {
+  margin-top: 12px;
+}
+@media (max-width: 600px) {
+  #configure {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+  #configure label {
+    min-width: 0;
+  }
+  #configure input {
+    min-width: 0;
+    width: 100%;
+    font-size: 16px;
+  }
+  #configure label:has(#bearing), .prediction-actions {
+    grid-column: 1 / -1;
+  }
+  .prediction-actions > button {
+    flex: 1 1 150px;
+    min-height: 44px;
+  }
 }
 #app nav a {
   white-space: nowrap;
@@ -499,12 +542,6 @@ nav a {
 #conditions {
   font-variant-numeric: tabular-nums;
 }
-#settings > p:first-of-type {
-  margin: 12px 0;
-}
-#use-weather {
-  margin-left: 6px;
-}
 #app .map .leaflet-marker-icon.place {
   pointer-events: none;
 }
@@ -543,7 +580,6 @@ nav a {
 }
 #settings #track-wind {
   vertical-align: middle;
-  margin-left: 8px;
   accent-color: #285943;
 }
 #agent-table-body td:last-child {

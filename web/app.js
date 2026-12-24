@@ -178,7 +178,7 @@ function feedText() {
       "% humidity · " +
       wind
     : weatherFailed
-      ? "Ooty weather unavailable. Scenario settings still work."
+      ? "Ooty weather unavailable. Enter wind and humidity manually."
       : "Checking Ooty weather…";
   text("conditions", info);
   text(
@@ -1638,8 +1638,7 @@ function configure() {
   for (const [k, v] of Object.entries(run.c)) $(k).value = v;
   text(
     "summary",
-    "Scenario settings · " +
-      "Near " +
+    "Current scenario · Near " +
       nearCell(run.c.origin) +
       " · " +
       (run.c.speed
@@ -1902,16 +1901,13 @@ function setup() {
       "Current run, dispatches and drill messages will be replaced.",
       {
         Cancel: null,
-        "Apply settings": () => {
-          cmd("scenario", { config });
-          $("settings").open = false;
-        },
+        "Apply settings": () => cmd("scenario", { config }),
       },
     );
   };
   on("ignite", () => {
     $("origin").value = chosen;
-    $("settings").open = true;
+    $("origin").focus({ preventScroll: true });
     $("settings").scrollIntoView({ block: "center" });
   });
   const holds = {

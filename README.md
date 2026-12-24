@@ -4,7 +4,7 @@ Open this folder in Antigravity. This edition runs a local Node.js server with F
 
 ## Run the first demonstration
 
-See PLANNING.md for a short walkthrough and the 60-run benchmark. In the dashboard, choose **Resource Optimization → Adaptive crews → View forecast map**. Select **Spread corridors** to inspect likely paths, or use **Change wind now** in Scenario settings to replan without a reset. Run Comparison shows the result of both crew strategies when adaptive planning is enabled.
+See PLANNING.md for a short walkthrough and the 60-run benchmark. In the dashboard, choose **Resource Optimization → Adaptive crews → View forecast map**. Select **Spread corridors** to inspect likely paths, or use **Change wind now** in the prediction form to replan without a reset. Run Comparison shows the result of both crew strategies when adaptive planning is enabled.
 
 ## Local mode without internet
 
@@ -69,7 +69,7 @@ In another terminal run `npm run test:firebase`. It uses isolated demo users and
 
 ## Working with a simulation
 
-1. Open Live Simulation. Click any cell or search by ID (C1952) or zero-based row and column (30,32). Use as starting point fills Scenario settings. Applying a scenario starts a new run. Wind is the direction of travel, clockwise from north. Humidity is an input for the simulation. Save favourite cells using the heart.
+1. Open Live Simulation. Click any cell or search by ID (C1952) or zero-based row and column (30,32). **Use as starting point** fills the start cell in the prediction form above the map. Applying a scenario starts a new run. Wind is the direction of travel, clockwise from north. Humidity is an input for the simulation. Save favourite cells using the heart.
 2. Start, pause, advance a step, or replay the recorded timeline. Each step represents ten minutes. Playback is driven by a connected browser, with authoritative versioned changes on the server. Closing the page stops requests. A Firebase listener receives the version of each saved change. The server then supplies the updated run to signed-in views. A stale write is rejected. The latest simulation resumes from its stored step.
 3. The automated response is initially enabled. Release it using Hold to Reset Allocation. Perimeter crews or Adaptive crews starts automatic assignment again. For manual dispatch choose an eligible target and unit while paused at the latest step. Drill messages are recorded only. SMS, radio and siren options describe the rehearsal.
 4. Run Comparison uses matched 180-minute runs with the recorded wind schedule. Adaptive mode also reports the original perimeter result. Manual commands are excluded from the comparison. Export run data downloads the active session, saved comparisons, events, drills and terrain as JSON. Export before replacing or clearing a run. Up to five previous comparisons are retained.

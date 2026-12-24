@@ -405,13 +405,31 @@
 <span class="font-mono text-mono-sm text-on-surface">FIREBREAK</span>
 </div>
 </div>
-</header><details id="settings"><summary id="summary">Scenario settings</summary><p class="small"><span id="weather-note"></span> <button type="button" class="link" id="use-weather" disabled>Use current weather</button> <label><input type="checkbox" id="track-wind"> Follow Ooty wind in this tab</label></p><form class="line" id="configure">
-<label>Start cell<input id="origin" max="4095" min="0" required="" type="number"/></label>
-<label>Wind (m/s)<input id="speed" step="0.01" max="25" min="0" required="" type="number"/></label>
-<label>Wind travels toward (°)<input id="bearing" max="359" min="0" required="" type="number"/></label>
-<label>Humidity (%)<input id="humidity" max="100" min="0" required="" type="number"/></label>
-<label>Repeat code<input id="seed" max="999999" min="0" required="" type="number"/></label>
-<button class="secondary" type="button" id="wind-now">Change wind now</button><button class="primary">Apply new scenario</button></form><p class="small">Change wind now updates only wind and keeps the fire history. 0° is north and 90° is east. Keep the same repeat code to compare runs. The fire starts here and in nearby squares with vegetation.</p></details>
+</header>
+<section id="settings" aria-labelledby="prediction-title">
+  <div class="prediction-heading">
+    <h3 id="prediction-title">Predict fire spread with machine learning</h3>
+    <p id="summary"></p>
+  </div>
+  <p id="prediction-help">Enter the values below and select <strong>Apply new scenario</strong>. Then choose <strong>Start Simulation</strong> to see how the fire could spread.</p>
+  <div class="small prediction-weather">
+    <span id="weather-note"></span>
+    <button type="button" class="link" id="use-weather" disabled>Use current weather</button>
+    <label><input type="checkbox" id="track-wind"> Follow Ooty wind in this tab</label>
+  </div>
+  <form class="line" id="configure" aria-labelledby="prediction-title" aria-describedby="prediction-help">
+    <label>Start cell<input id="origin" max="4095" min="0" required type="number"/></label>
+    <label>Wind (m/s)<input id="speed" step="0.01" max="25" min="0" required type="number"/></label>
+    <label>Wind travels toward (°)<input id="bearing" max="359" min="0" required type="number" aria-describedby="wind-help"/></label>
+    <label>Humidity (%)<input id="humidity" max="100" min="0" required type="number"/></label>
+    <label>Repeat code<input id="seed" max="999999" min="0" required type="number" aria-describedby="repeat-help"/></label>
+    <div class="prediction-actions">
+      <button class="secondary" type="button" id="wind-now">Change wind now</button>
+      <button class="primary" type="submit">Apply new scenario</button>
+    </div>
+  </form>
+  <p class="small"><span id="wind-help">For wind blowing north, enter 0°. For east, enter 90°.</span> <span id="repeat-help">Keep the same repeat code to compare runs.</span> Choose <strong>Change wind now</strong> to adjust only the wind and keep the fire history.</p>
+</section>
 <div class="bg-surface-card border border-border-strong rounded p-md flex flex-col gap-md">
 <div class="flex flex-wrap items-center justify-between gap-md">
 <div class="flex flex-wrap items-center gap-sm">

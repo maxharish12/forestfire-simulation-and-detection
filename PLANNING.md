@@ -2,7 +2,7 @@
 
 ## A short demonstration
 
-1. Open Scenario settings. Use start cell **1300**, wind **8 m/s** toward **0°**, humidity **55%** and repeat code **17**. Apply the new scenario. This replaces the current run, so export any work you want to keep first.
+1. Find the prediction fields under Live Wildfire Simulation. Use start cell **1300**, wind **8 m/s** toward **0°**, humidity **55%** and repeat code **17**. Apply the new scenario. This replaces the current run, so export any work you want to keep first.
 2. Under Resource Optimization select **Adaptive crews**, then **View forecast map**. The new option preserves the original perimeter strategy as the default for earlier examples.
 3. Select **Next 2 hours · 100 runs** in the map layer menu and click any coloured square. Read how many runs reached it. Switch to **Spread corridors** to see how often it carried fire onward. Shields show planned sites when crew markers are on. Current fire, burned land and completed breaks retain their existing colours.
 4. Firefighting Operations explains each crew's mission. Select an adaptive assignment in the dispatch log to see its original rationale. Resource Optimization estimates the effect of the proposed line if crews reach their sites on schedule.
