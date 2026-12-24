@@ -1,1 +1,103 @@
-# forestfire-simulation-and-detection
+# THE FIRELINE · Ooty | Firebase edition
+
+Open this folder in Antigravity. This edition runs a local Node.js server with Firebase Authentication and Realtime Database. The existing dashboard, trained forest, map, weather, satellite observations and scenario controls are included. Use the simulation for practice only. Follow official guidance in emergencies.
+
+## Run the first demonstration
+
+See PLANNING.md for a short walkthrough and the 60-run benchmark. In the dashboard, choose **Resource Optimization → Adaptive crews → View forecast map**. Select **Spread corridors** to inspect likely paths, or use **Change wind now** in Scenario settings to replan without a reset. Run Comparison shows the result of both crew strategies when adaptive planning is enabled.
+
+## Local mode without internet
+
+With Node.js 24 LTS installed, double-click Start-Local.cmd on Windows or run `node local.mjs` and visit http://127.0.0.1:3001. This mode needs no package installation. The trained model, 100-run ensemble, adaptive crews, comparisons, map and sign-in work locally. Weather and satellite checks require a connection. Sign up separately, keep the recovery key private, and keep fireline.sqlite on this computer. To give a local account command access, stop the server, run `node local.mjs promote YOUR_EMAIL`, restart and use the code printed in the terminal. The local database and Firebase remain separate. There is no automatic upload or merging of local data.
+
+## Connect your Firebase project once
+
+1. Install Node.js 24 LTS. In Antigravity open the extracted **Fireline** folder containing package.json. Use the integrated terminal for the commands below.
+2. In the [Firebase console](https://console.firebase.google.com/), choose a dedicated project. In **Authentication → Sign-in method** enable **Email/Password** and save. Email link sign-in is optional and unused here.
+3. Open **Realtime Database** and create the default database in **locked mode**. Copy its HTTPS URL. In its **Rules** tab paste the full contents of **database.rules.json** from this folder and publish. Only use this replacement on a dedicated, empty database. For an existing shared database, merge the fireline branch with its existing rules and remove any broader grants that expose it. Parent grants also apply to child paths.
+4. Open **Project settings → General**. Register a web app using the web icon if necessary. Copy the project ID and the web app's apiKey. Use the same project for Authentication, the database, and the Admin SDK.
+5. From **Project settings → Service accounts → Firebase Admin SDK**, obtain the service account JSON using an account you control. Save it outside this project, for example in a private folder under your Windows home directory. Keep it out of Git, the web folder, uploads, shared archives and chat. Only your local Node process needs it.
+6. In the terminal run the following commands one at a time.
+
+```sh
+npm ci
+npm run setup
+npm start
+```
+
+The setup command asks for the project ID, database URL, web API key and the **file path** of the Admin JSON. It saves a local .env file. You can alternatively copy .env.example to .env and edit it. On Windows use an absolute path such as C:/Users/YourName/FirelineKeys/admin.json. To change an existing connection, edit .env and restart. The web API key is part of the browser configuration. The service-account file and its path stay on the server.
+
+Open [THE FIRELINE](http://127.0.0.1:3000). On Windows you can instead double-click **Start-Fireline.cmd** after steps 1–5. The launcher installs dependencies on first use, asks for configuration, then opens the site. Keep the terminal open. Stop it with Ctrl+C.
+
+## Sign in and verify sync
+
+1. Create an account from Field Operator. Registration signs you in immediately. Returning users can select Sign in. Reset password sends a Firebase email to the address entered. Keep me signed in persists the session in that browser. Leave it unchecked on shared computers.
+2. Open a second browser profile or private window at the same address and sign in with the same account. In the first window click Step Forward once. Both views should show the same new step and area. A view replaying earlier steps keeps its position. The server rejects simultaneous changes to a stale version and fetches the latest saved state.
+3. Check Authentication → Users for your account. In Realtime Database → Data, look for fireline/workspaces/your-UID. Version increases on saved changes. The body field stores the scenario as JSON text to preserve the simulation arrays. A second account starts with a separate workspace.
+4. The existing local SQLite accounts and runs are separate. They are never transferred automatically. Export any earlier run from its original edition if you want a record.
+5. Use **SCENARIOS.md** for the five reference tests. Run `npm test` for the model and simulation checks. They work without cloud credentials.
+
+The local server binds to 127.0.0.1. Two computers can sync by running their own trusted server instances with the same Firebase project and signing in as the same user. Do not distribute an Admin credential to end users. A public multi-user deployment needs a trusted HTTPS server. Static hosting alone cannot run the model or the Admin SDK.
+
+## Command access
+
+New users have operator access. The Command Administrator panel checks a server-managed Firebase role. Firebase uses a server-assigned role. The startup code applies only in local mode. To grant access, confirm the intended account's UID in Authentication → Users. Run the following locally as the project owner, replacing USER_UID with that exact UID.
+
+```sh
+npm run role -- command USER_UID
+```
+
+Run `npm run role -- operator USER_UID` to remove access. The command revokes old sessions, so sign in again after changing a role. The server enforces privileges on every action. Only the owner should run these commands.
+
+## Test with emulators without a cloud project
+
+Use Node.js 24 and Java 25. Run `npm ci` first. In one terminal start the Firebase CLI emulators.
+
+```sh
+npx --yes firebase-tools@16.0.1 emulators:start --project demo-fireline --only auth,database
+```
+
+In another terminal run `npm run test:firebase`. It uses isolated demo users and tests authentication, privacy rules, cross-session updates and stale writes. To browse a temporary test workspace use `npm run start:emulator`. Use a fresh browser profile when switching modes. Emulator accounts and data are temporary. Use `npm start` for your real project. Test mode always uses the local demo project and ignores .env.
+
+## Troubleshooting
+
+- **Missing configuration** — run `npm run setup`. If .env exists check that the project ID, key, database URL and service-account path match.
+- **Sign-in unavailable** — check Email/Password is enabled and the web API key belongs to that project. Check Firebase's email template settings and spam folder for reset mail.
+- **Live sync unavailable** — publish the included rules to the correct Realtime Database. The UI periodically checks the server while a listener is unavailable.
+- **Workspace unavailable** — check the Admin service account has access to Firebase Authentication and the selected database. Confirm that the database URL ends at the database host, without a path.
+- **Port in use** — stop the old server or set PORT in .env and open the URL printed on startup.
+
+## Working with a simulation
+
+1. Open Live Simulation. Click any cell or search by ID (C1952) or zero-based row and column (30,32). Use as starting point fills Scenario settings. Applying a scenario starts a new run. Wind is the direction of travel, clockwise from north. Humidity is an input for the simulation. Save favourite cells using the heart.
+2. Start, pause, advance a step, or replay the recorded timeline. Each step represents ten minutes. Playback is driven by a connected browser, with authoritative versioned changes on the server. Closing the page stops requests. A Firebase listener receives the version of each saved change. The server then supplies the updated run to signed-in views. A stale write is rejected. The latest simulation resumes from its stored step.
+3. The automated response is initially enabled. Release it using Hold to Reset Allocation. Perimeter crews or Adaptive crews starts automatic assignment again. For manual dispatch choose an eligible target and unit while paused at the latest step. Drill messages are recorded only. SMS, radio and siren options describe the rehearsal.
+4. Run Comparison uses matched 180-minute runs with the recorded wind schedule. Adaptive mode also reports the original perimeter result. Manual commands are excluded from the comparison. Export run data downloads the active session, saved comparisons, events, drills and terrain as JSON. Export before replacing or clearing a run. Up to five previous comparisons are retained.
+
+## What is measured
+
+The original read-only ML bundle is in fireline_ml_handoff. The backend runs an exact server-side traversal of the exported Random Forest. It does not execute Python in a browser. For the build-time export use Python 3.12 with the packages in requirements-export.txt and run `python export.py` then `npm test`. Export only from the trusted supplied artifact. Loading unknown pickle files is unsafe. No model was retrained. Retraining data and the original training notebook were not supplied.
+
+The 4,186 terrain records include 90 exact duplicates. Export verifies all 4,096 IDs and 100 m local offsets. The elevation gradient supplies the static slope layer. The edge model uses signed uphill angle, not the all-zero CSV slope. Features are target fuel, moisture, signed slope, projected wind and distance. Missing values and zero moisture follow the original helper. Inputs are rounded to float32 before tree comparisons. Tests compare 517 predictions with the frozen scikit-learn 1.6.1 pipeline. Temporal validation figures shown in the UI come from thresholds.json. Ignition is set by the user. Terrain vulnerability is the supplied static index. No ignition prediction model is active.
+
+The original fire-edge overlay shows maximum incoming raw spread score per eligible cell, not a calibrated forecast. Zero fuel, burned or contained cells are ineligible. New fire uses a separate bounded heuristic to temper balanced class weights. For each of eight neighbours, the physical factor is fuel × (1 − moisture) × (1 − humidity/125) × exp(0.065 × projected wind + 0.006 × signed slope) × 100/distance, capped at one. Transition probability is the physical factor × (0.25 + 1.1 × score), capped at 0.95. Burning lasts 2–4 steps depending on fuel. Both scenarios use identical edge draws keyed by seed, step and ordered endpoints. Wind and humidity default to scenario values. Choose Use current weather and apply the new scenario to copy the latest estimated wind and humidity. These assumptions have not been field validated.
+
+Six simulated units travel up to 350 m per tick in eight directions, avoid entering burning cells, and build one firebreak on reaching an eligible target before spread. Perimeter assignment is greedy in unit order. Score is 65% spread and 35% vulnerability with distance in metres divided by 4,500 subtracted for selection. A firebreak costs 20 capacity points. Below 65 the unit takes one step to recover. The tuned threshold flags high-risk assignments. Affected area counts active and burned sites at one hectare per cell. Progress is the proportion of adjacent eligible or protected perimeter cells that are protected, shown as Fire out once burning ends. Time to no active fire can include natural burnout and does not prove containment by crews.
+
+## Geography and external data
+
+OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright . Ooty town reference 11.4126769 N, 76.7030504 E. The terrain has no surveyed origin. The grid is centred for scenario use, row zero north, column zero west. It covers 6.4 km square in EPSG:32643. Geographic readouts interpolate the projected grid corners. Leaflet renders the bundled OpenStreetMap geographic extract, so no tile server or CDN is required. The route geometry and place data in backend/geo.json are offered under ODbL. Regenerate from an OSM XML extract named map3 using makegeo.py, with the same bounds as https://api.openstreetmap.org/api/0.6/map?bbox=76.65,11.37,76.74,11.45 . Build-time map dependencies are separate.
+
+The five training corridors are shortest road paths between scenario waypoints, not certified evacuation routes. Recalculation tests these fixed corridors against each step's burning and burned cells every 20 m or less, with a conservative 10 m margin and 300 m proximity buffer. Travel time assumes 30 km/h. No live road closures, traffic, smoke, verified shelters, population data or public delivery service are integrated.
+
+Visible dashboards check the Esri VIIRS thermal hotspot layer and Open-Meteo current conditions on opening and every ten minutes, retrying after two minutes on failure. The Ooty estimate uses public coordinates only. Wind from the provider is converted to the direction of travel. Estimates older than one hour cannot be copied. The source is https://open-meteo.com/ (non-commercial API). Satellite signals are independent of modeled fires. This is a remote observation source with delays, not a continuous fire perimeter. A stale global time extent or failed request is flagged. Source https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Satellite_VIIRS_Thermal_Hotspots_and_Fire_Activity/FeatureServer/0 . Optionally set FIRMS_MAP_KEY in the server environment for NASA FIRMS S-NPP observations from the current UTC day instead. Never put keys in web files. See https://firms.modaps.eosdis.nasa.gov/api/area/ . No detections does not imply an area is safe. This edition needs a network connection for cloud sign-in and saving runs.
+
+## Source guide
+
+- web/index.html, style.css and app.js define the dashboard. web/account.js handles Firebase sign-in, password resets and the version listener.
+- server.mjs serves the app and bundles the client code in memory. Restart the server after editing JavaScript.
+- backend/cloud.js verifies Firebase tokens, maps command permissions and saves runs with a version check in a database transaction.
+- backend/api.js handles model actions, weather and satellite readings. backend/engine.js runs the simulation, backend/spread.js evaluates backend/trees.json, and backend/ensemble.js generates forecasts and ranks firebreak sites.
+- fireline_ml_handoff contains the original model and terrain. Python is only needed to regenerate model exports or rebuild geographic assets.
+- test.mjs and scenarios.mjs run the simulation checks. firebase-test.mjs runs a separate integration suite using only emulators.
+- web/licenses.txt includes the map and font credits. Firebase documentation for developers is available at [Authentication](https://firebase.google.com/docs/auth/web/password-auth), [Realtime Database](https://firebase.google.com/docs/database/web/read-and-write) and [Admin setup](https://firebase.google.com/docs/admin/setup).

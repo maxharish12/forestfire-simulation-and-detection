@@ -1,0 +1,1524 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>THE FIRELINE · Ooty</title><link rel="icon" href="data:,"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css"><script defer src="leaflet.js"></script><script defer src="app.js"></script></head><body class="bg-surface text-on-surface font-body antialiased"><div role="status" id="notice" hidden></div><div id="loading">Opening THE FIRELINE…</div><div id="auth" hidden>
+<header class="sticky top-0 z-40 bg-surface border-b border-border-strong">
+<div class="max-w-7xl mx-auto px-md lg:px-xl h-16 flex items-center justify-between gap-md">
+<a class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-border-strong" href="/">
+<span aria-hidden="true" class="inline-flex items-center justify-center text-headline-md leading-none">🔥</span>
+<span class="font-headline text-title-sm text-on-surface tracking-tight uppercase">THE FIRELINE</span>
+</a>
+</div>
+</header>
+<div class="relative flex-1 flex flex-col overflow-hidden bg-surface">
+<svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-0" preserveaspectratio="xMidYMid slice" viewbox="0 0 1440 900">
+<path d="M-40,-20 C240,30 360,180 280,420 C210,630 60,760 -40,920 Z" fill="#E6EFE7" fill-opacity="0.72"></path>
+<path d="M1480,-20 C1220,40 1120,240 1200,480 C1270,690 1380,800 1480,920 Z" fill="#E6EFE7" fill-opacity="0.58"></path>
+<path d="M460,920 C560,760 880,760 980,920 Z" fill="#D2E8DA" fill-opacity="0.38"></path>
+<g fill="none" stroke="#285943" stroke-linecap="round" stroke-linejoin="round">
+<path d="M68,910 C54,760 138,670 112,510 C86,350 184,260 156,110 C142,42 192,-10 230,-20" stroke-opacity="0.24" stroke-width="2.4"></path>
+<path d="M112,510 C186,472 254,496 322,452 C384,412 410,336 470,308" stroke-opacity="0.20" stroke-width="1.8"></path>
+<path d="M156,110 C226,136 286,98 352,134 C412,166 446,232 518,246" stroke-opacity="0.18" stroke-width="1.6"></path>
+<path d="M724,910 C694,780 756,660 718,520 C684,394 748,282 712,160 C692,94 730,28 762,-18" stroke-opacity="0.22" stroke-width="2.2"></path>
+<path d="M718,520 C652,482 598,512 536,478" stroke-opacity="0.18" stroke-width="1.6"></path>
+<path d="M712,160 C776,128 844,158 906,122" stroke-opacity="0.18" stroke-width="1.6"></path>
+<path d="M1368,910 C1386,740 1298,640 1326,470 C1352,312 1264,210 1296,68 C1308,20 1278,-12 1246,-22" stroke-opacity="0.22" stroke-width="2.4"></path>
+<path d="M1326,470 C1256,436 1188,468 1118,426" stroke-opacity="0.18" stroke-width="1.7"></path>
+<path d="M1296,68 C1228,96 1164,66 1104,108" stroke-opacity="0.16" stroke-width="1.5"></path>
+</g>
+<g fill="none" stroke="#8DAA91" stroke-linecap="round" stroke-opacity="0.45" stroke-width="1.4">
+<path d="M88,690 C36,664 16,612 44,582 C64,562 94,584 78,608"></path>
+<path d="M708,350 C662,324 654,284 684,270"></path>
+<path d="M1344,610 C1392,586 1414,540 1388,510"></path>
+<path d="M270,118 C294,76 342,68 364,92"></path>
+</g>
+<g fill="none" stroke="#285943" stroke-linecap="round" stroke-opacity="0.20" stroke-width="1.4">
+<path d="M68,850 C96,868 134,884 176,894"></path>
+<path d="M68,864 C42,878 18,888 -10,896"></path>
+<path d="M114,876 C130,890 148,898 164,904"></path>
+<path d="M722,846 C686,866 642,882 598,896"></path>
+<path d="M722,854 C758,872 802,886 846,896"></path>
+<path d="M668,874 C652,888 634,898 618,904"></path>
+<path d="M776,876 C794,888 810,898 824,904"></path>
+<path d="M1368,852 C1334,870 1296,884 1252,896"></path>
+<path d="M1368,866 C1394,880 1422,890 1450,898"></path>
+</g>
+<g stroke="#285943" stroke-linejoin="round" stroke-opacity="0.32" stroke-width="1.2">
+<g transform="translate(88, 728) rotate(-28)">
+<path d="M0,0 C-22,-14 -36,-40 -22,-58 C-10,-72 0,-54 0,-54 C0,-54 10,-72 22,-58 C36,-40 22,-14 0,0 Z" fill="#D2E8DA" fill-opacity="0.72"></path>
+<path d="M0,-2 L0,-50" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(116, 566) rotate(32)">
+<path d="M0,0 C-24,-16 -40,-44 -24,-64 C-10,-78 0,-58 0,-58 C0,-58 10,-78 24,-64 C40,-44 24,-16 0,0 Z" fill="#8DAA91" fill-opacity="0.34"></path>
+<path d="M0,-2 L0,-54" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(106, 404) rotate(-36)">
+<path d="M0,0 C-20,-12 -32,-34 -20,-50 C-8,-62 0,-46 0,-46 C0,-46 8,-62 20,-50 C32,-34 20,-12 0,0 Z" fill="#D2E8DA" fill-opacity="0.68"></path>
+<path d="M0,-2 L0,-42" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(162, 230) rotate(24)">
+<path d="M0,0 C-26,-16 -42,-46 -26,-66 C-12,-82 0,-60 0,-60 C0,-60 12,-82 26,-66 C42,-46 26,-16 0,0 Z" fill="#D2E8DA" fill-opacity="0.65"></path>
+<path d="M0,-2 L0,-56" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(268, 114) rotate(56)">
+<path d="M0,0 C-18,-12 -30,-32 -18,-46 C-8,-58 0,-42 0,-42 C0,-42 8,-58 18,-46 C30,-32 18,-12 0,0 Z" fill="#8DAA91" fill-opacity="0.36"></path>
+<path d="M0,-2 L0,-38" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(362, 146) rotate(112)">
+<path d="M0,0 C-20,-12 -32,-34 -20,-50 C-8,-62 0,-46 0,-46 C0,-46 8,-62 20,-50 C32,-34 20,-12 0,0 Z" fill="#D2E8DA" fill-opacity="0.62"></path>
+<path d="M0,-2 L0,-42" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(242, 480) rotate(72)">
+<path d="M0,0 C-20,-12 -34,-36 -20,-52 C-8,-64 0,-48 0,-48 C0,-48 8,-64 20,-52 C34,-36 20,-12 0,0 Z" fill="#8DAA91" fill-opacity="0.32"></path>
+<path d="M0,-2 L0,-44" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(716, 706) rotate(-24)">
+<path d="M0,0 C-22,-14 -36,-40 -22,-58 C-10,-72 0,-54 0,-54 C0,-54 10,-72 22,-58 C36,-40 22,-14 0,0 Z" fill="#D2E8DA" fill-opacity="0.64"></path>
+<path d="M0,-2 L0,-50" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(724, 578) rotate(34)">
+<path d="M0,0 C-18,-12 -30,-32 -18,-46 C-8,-58 0,-42 0,-42 C0,-42 8,-58 18,-46 C30,-32 18,-12 0,0 Z" fill="#8DAA91" fill-opacity="0.34"></path>
+<path d="M0,-2 L0,-38" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(708, 412) rotate(-32)">
+<path d="M0,0 C-20,-12 -32,-34 -20,-50 C-8,-62 0,-46 0,-46 C0,-46 8,-62 20,-50 C32,-34 20,-12 0,0 Z" fill="#D2E8DA" fill-opacity="0.62"></path>
+<path d="M0,-2 L0,-42" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(726, 232) rotate(28)">
+<path d="M0,0 C-22,-14 -36,-38 -22,-56 C-10,-68 0,-50 0,-50 C0,-50 10,-68 22,-56 C36,-38 22,-14 0,0 Z" fill="#8DAA91" fill-opacity="0.32"></path>
+<path d="M0,-2 L0,-46" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(838, 140) rotate(102)">
+<path d="M0,0 C-18,-12 -28,-30 -18,-44 C-8,-56 0,-40 0,-40 C0,-40 8,-56 18,-44 C28,-30 18,-12 0,0 Z" fill="#D2E8DA" fill-opacity="0.58"></path>
+<path d="M0,-2 L0,-36" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(1352, 742) rotate(26)">
+<path d="M0,0 C-22,-14 -36,-40 -22,-58 C-10,-72 0,-54 0,-54 C0,-54 10,-72 22,-58 C36,-40 22,-14 0,0 Z" fill="#D2E8DA" fill-opacity="0.68"></path>
+<path d="M0,-2 L0,-50" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(1318, 548) rotate(-30)">
+<path d="M0,0 C-24,-16 -40,-44 -24,-64 C-10,-78 0,-58 0,-58 C0,-58 10,-78 24,-64 C40,-44 24,-16 0,0 Z" fill="#8DAA91" fill-opacity="0.34"></path>
+<path d="M0,-2 L0,-54" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(1328, 368) rotate(34)">
+<path d="M0,0 C-20,-12 -32,-34 -20,-50 C-8,-62 0,-46 0,-46 C0,-46 8,-62 20,-50 C32,-34 20,-12 0,0 Z" fill="#D2E8DA" fill-opacity="0.64"></path>
+<path d="M0,-2 L0,-42" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(1288, 178) rotate(-24)">
+<path d="M0,0 C-24,-16 -38,-42 -24,-60 C-10,-74 0,-56 0,-56 C0,-56 10,-74 24,-60 C38,-42 24,-16 0,0 Z" fill="#D2E8DA" fill-opacity="0.64"></path>
+<path d="M0,-2 L0,-50" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(1196, 84) rotate(-66)">
+<path d="M0,0 C-18,-12 -30,-32 -18,-46 C-8,-58 0,-42 0,-42 C0,-42 8,-58 18,-46 C30,-32 18,-12 0,0 Z" fill="#8DAA91" fill-opacity="0.34"></path>
+<path d="M0,-2 L0,-38" fill="none" stroke-opacity="0.28"></path>
+</g>
+<g transform="translate(1204, 452) rotate(-78)">
+<path d="M0,0 C-20,-12 -32,-34 -20,-50 C-8,-62 0,-46 0,-46 C0,-46 8,-62 20,-50 C32,-34 20,-12 0,0 Z" fill="#8DAA91" fill-opacity="0.30"></path>
+<path d="M0,-2 L0,-42" fill="none" stroke-opacity="0.28"></path>
+</g>
+</g>
+<g fill="#285943" fill-opacity="0.32">
+<circle cx="112" cy="510" r="3"></circle>
+<circle cx="156" cy="110" r="3"></circle>
+<circle cx="718" cy="520" r="3"></circle>
+<circle cx="712" cy="160" r="3"></circle>
+<circle cx="1326" cy="470" r="3"></circle>
+<circle cx="1296" cy="68" r="3"></circle>
+</g>
+</svg>
+<main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-md lg:px-xl py-xl lg:py-2xl flex flex-col justify-center gap-xl">
+<section aria-labelledby="login-heading" class="flex flex-col items-center text-center gap-sm w-full">
+<h1 class="brush-highlight font-display text-display-xl-mobile md:text-display-xl text-on-surface tracking-tight text-balance px-xs" id="login-heading">
+        Sign In
+      </h1><p class="text-body-md text-on-surface-muted" id="welcome"></p><div id="authnav"></div>
+<p hidden="" id="authmsg" role="status"></p></section>
+<section aria-label="Role-based sign in" class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-stretch">
+<article class="oval-panel relative overflow-hidden bg-surface-card text-on-surface-card border-2 border-primary px-2xl py-2xl flex flex-col justify-center gap-lg h-full">
+<svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-0" preserveaspectratio="none" viewbox="0 0 400 400">
+<ellipse cx="200" cy="200" fill="none" rx="191" ry="191" stroke="#285943" stroke-opacity="0.24" stroke-width="1"></ellipse>
+<g fill="none" stroke="#285943" stroke-linecap="round" stroke-opacity="0.42" stroke-width="1.4">
+<path d="M44 128 C64 88 98 56 142 36"></path>
+<path d="M356 272 C336 312 302 344 258 364"></path>
+<path d="M258 36 C302 56 336 88 356 128"></path>
+<path d="M142 364 C98 344 64 312 44 272"></path>
+</g>
+<g fill="#8DAA91" fill-opacity="0.42" stroke="#285943" stroke-opacity="0.45" stroke-width="1">
+<path d="M58 104 C44 92 48 74 68 70 C74 86 70 98 58 104 Z"></path>
+<path d="M84 76 C70 60 78 44 98 44 C102 60 96 72 84 76 Z"></path>
+<path d="M116 52 C106 36 116 22 136 26 C138 42 128 50 116 52 Z"></path>
+<path d="M342 104 C356 92 352 74 332 70 C326 86 330 98 342 104 Z"></path>
+<path d="M316 76 C330 60 322 44 302 44 C298 60 304 72 316 76 Z"></path>
+<path d="M284 52 C294 36 284 22 264 26 C262 42 272 50 284 52 Z"></path>
+<path d="M342 296 C356 308 352 326 332 330 C326 314 330 302 342 296 Z"></path>
+<path d="M316 324 C330 340 322 356 302 356 C298 340 304 328 316 324 Z"></path>
+<path d="M284 348 C294 364 284 378 264 374 C262 358 272 350 284 348 Z"></path>
+<path d="M58 296 C44 308 48 326 68 330 C74 314 70 302 58 296 Z"></path>
+<path d="M84 324 C70 340 78 356 98 356 C102 340 96 328 84 324 Z"></path>
+<path d="M116 348 C106 364 116 378 136 374 C138 358 128 350 116 348 Z"></path>
+</g>
+</svg>
+<div class="relative z-10 flex flex-col gap-md max-w-sm mx-auto w-full py-md">
+<header class="flex items-start justify-between gap-sm pb-md border-b border-border">
+<div class="flex items-center gap-sm min-w-0">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-primary-container text-on-primary-container border border-border-strong shrink-0">
+<span class="material-symbols-outlined text-title-sm">person</span>
+</span>
+<div class="flex flex-col gap-xs min-w-0">
+<span class="font-mono text-mono-sm uppercase text-on-surface-muted">USER</span>
+<h2 class="font-headline text-headline-md text-on-surface">Field Operator</h2>
+</div>
+</div>
+<span class="px-sm py-xs bg-safe-container text-on-safe-container border border-border rounded-sm font-label text-label-sm uppercase shrink-0">Standard</span>
+</header>
+<form hidden="" id="register"><label>Full name<input autocomplete="name" id="fullname" maxlength="70" placeholder="Your name" required=""/></label><label>Email<input autocomplete="email" id="signupemail" required="" type="email"/></label><label>Password<input autocomplete="new-password" id="newpass" minlength="10" placeholder="10 or more characters" required="" type="password"/></label><label>Confirm password<input autocomplete="new-password" id="repeat" required="" type="password"/></label><button class="primary">Create account</button></form><form class="flex flex-col gap-md" id="user-login-form" novalidate="">
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md uppercase text-on-surface" for="user-email">Email address</label>
+<input autocomplete="username" class="w-full px-md py-sm bg-surface text-on-surface border border-border-strong rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary" id="user-email" name="userEmail" placeholder="name@example.com" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md uppercase text-on-surface" for="user-password">Password</label>
+<div class="relative flex items-center">
+<input autocomplete="current-password" class="w-full px-md py-sm pr-12 bg-surface text-on-surface border border-border-strong rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary" id="user-password" name="userPassword" placeholder="Enter operator password" required="" type="password"/>
+<button aria-label="Show user password" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 text-on-surface-muted hover:text-on-surface rounded-sm" data-toggle-password="user-password" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-sm">
+<label class="inline-flex items-center gap-sm cursor-pointer">
+<input class="w-4 h-4 rounded-sm border-border-strong text-primary focus:ring-primary" name="userRemember" type="checkbox"/>
+<span class="font-body text-body-sm text-on-surface-muted">Keep me signed in</span>
+</label>
+<button class="font-label text-label-sm uppercase text-primary hover:underline" id="btn-user-reset" type="button">
+<span>Reset password</span>
+</button>
+</div>
+<div class="p-sm rounded-sm border font-body text-body-sm" hidden="" id="user-feedback" role="status"></div>
+<button class="magnetic-btn w-full inline-flex items-center justify-center gap-sm px-md py-sm bg-primary text-on-primary border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-on-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong" type="submit">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">login</span>
+<span>Sign In as User</span>
+</button>
+</form>
+</div>
+</article>
+<article class="oval-panel relative overflow-hidden bg-dark-panel text-on-dark-panel border-2 border-fire px-2xl py-2xl flex flex-col justify-center gap-lg h-full">
+<svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-0" preserveaspectratio="none" viewbox="0 0 400 400">
+<ellipse cx="200" cy="200" fill="none" rx="191" ry="191" stroke="#D9A441" stroke-opacity="0.32" stroke-width="1"></ellipse>
+<g fill="#D9533F" fill-opacity="0.32" stroke="#D9A441" stroke-opacity="0.45" stroke-width="1">
+<path d="M90 356 C94 334 108 324 114 308 C122 326 134 334 136 356 C122 362 104 362 90 356 Z"></path>
+<path d="M174 392 C178 368 192 356 200 340 C208 356 222 368 226 392 C210 396 190 396 174 392 Z"></path>
+<path d="M264 356 C268 334 282 324 288 308 C296 326 308 334 310 356 C296 362 278 362 264 356 Z"></path>
+</g>
+<g fill="none" stroke="#D9533F" stroke-linecap="round" stroke-opacity="0.42" stroke-width="1.3">
+<path d="M44 128 C64 88 98 56 142 36"></path>
+<path d="M258 36 C302 56 336 88 356 128"></path>
+</g>
+<g fill="#D9A441" fill-opacity="0.65">
+<rect height="5" transform="rotate(45 66.5 90.5)" width="5" x="64" y="88"></rect>
+<rect height="4" transform="rotate(45 106 54)" width="4" x="104" y="52"></rect>
+<rect height="4" transform="rotate(45 294 54)" width="4" x="292" y="52"></rect>
+<rect height="5" transform="rotate(45 334.5 90.5)" width="5" x="332" y="88"></rect>
+<rect height="4" transform="rotate(45 38 222)" width="4" x="36" y="220"></rect>
+<rect height="4" transform="rotate(45 362 222)" width="4" x="360" y="220"></rect>
+</g>
+<g fill="#D9533F" fill-opacity="0.72">
+<circle cx="82" cy="68" r="2.5"></circle>
+<circle cx="132" cy="36" r="2"></circle>
+<circle cx="268" cy="36" r="2"></circle>
+<circle cx="318" cy="68" r="2.5"></circle>
+<circle cx="52" cy="276" r="2.5"></circle>
+<circle cx="348" cy="276" r="2.5"></circle>
+</g>
+</svg>
+<div class="relative z-10 flex flex-col gap-md max-w-sm mx-auto w-full py-md">
+<header class="flex items-start justify-between gap-sm pb-md border-b border-on-surface-muted">
+<div class="flex items-center gap-sm min-w-0">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-warning-container text-on-warning-container border border-border-strong shrink-0">
+<span class="material-symbols-outlined text-title-sm">admin_panel_settings</span>
+</span>
+<div class="flex flex-col gap-xs min-w-0">
+<span class="font-mono text-mono-sm uppercase text-dark-panel-muted">ADMIN</span>
+<h2 class="font-headline text-headline-md text-on-dark-panel">Command Administrator</h2>
+</div>
+</div>
+<span class="px-sm py-xs bg-warning text-on-warning border border-border-strong rounded-sm font-label text-label-sm uppercase shrink-0">Elevated</span>
+</header>
+<form class="flex flex-col gap-md" id="admin-login-form" novalidate="">
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md uppercase text-on-dark-panel" for="admin-id">Administrator email</label>
+<input autocomplete="username" class="w-full px-md py-sm bg-surface text-on-surface border border-border-strong rounded-sm font-mono text-mono-md focus:border-warning focus:ring-1 focus:ring-warning" id="admin-id" name="adminId" placeholder="Admin email" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md uppercase text-on-dark-panel" for="admin-password">Password</label>
+<div class="relative flex items-center">
+<input autocomplete="current-password" class="w-full px-md py-sm pr-12 bg-surface text-on-surface border border-border-strong rounded-sm font-body text-body-md focus:border-warning focus:ring-1 focus:ring-warning" id="admin-password" name="adminPassword" placeholder="Enter command passkey" required="" type="password"/>
+<button aria-label="Show administrator password" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 text-on-surface-muted hover:text-on-surface rounded-sm" data-toggle-password="admin-password" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<p class="font-body text-body-sm text-on-dark-panel">Command access is assigned by the project owner. Sign in with your approved account.</p>
+</div>
+<div class="p-sm rounded-sm border font-body text-body-sm" hidden="" id="admin-feedback" role="status"></div>
+<button class="magnetic-btn w-full inline-flex items-center justify-center gap-sm px-md py-sm bg-warning text-on-warning border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-warning-container hover:text-on-warning-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warning" type="submit">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">verified_user</span>
+<span>Sign In as Admin</span>
+</button>
+</form>
+</div>
+</article>
+</section>
+</main>
+</div>
+<footer class="border-t border-border-strong bg-surface-secondary mt-auto">
+<div class="max-w-7xl mx-auto px-md lg:px-xl py-md flex items-center justify-between gap-md">
+<div class="flex items-center gap-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm text-primary">shield</span>
+<span class="font-mono text-mono-sm text-on-surface-muted">THE FIRELINE</span>
+</div>
+</div>
+</footer>
+</div><div id="app" hidden>
+<header class="sticky top-0 z-40 bg-surface border-b border-border-strong">
+<div class="max-w-7xl mx-auto px-md lg:px-xl h-16 flex items-center justify-between gap-md">
+<div class="flex items-center gap-md shrink-0">
+<a class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-border-strong" href="#overview">
+<span aria-hidden="true" class="inline-flex items-center justify-center text-headline-md leading-none">🔥</span>
+<span class="font-headline text-title-sm text-on-surface tracking-tight uppercase">THE FIRELINE</span>
+</a>
+</div>
+<nav aria-label="Primary sections" class="hidden lg:flex items-center gap-xs overflow-x-auto">
+<a class="nav-link px-sm py-xs rounded-sm font-label text-label-sm uppercase border border-transparent hover:border-border transition-colors duration-state-change" data-nav-link="overview" href="#overview">Overview</a>
+<a class="nav-link px-sm py-xs rounded-sm font-label text-label-sm uppercase border border-transparent hover:border-border transition-colors duration-state-change" data-nav-link="simulation" href="#simulation">Live Simulation</a>
+<a class="nav-link px-sm py-xs rounded-sm font-label text-label-sm uppercase border border-transparent hover:border-border transition-colors duration-state-change" data-nav-link="terrain" href="#terrain">Terrain</a>
+<a class="nav-link px-sm py-xs rounded-sm font-label text-label-sm uppercase border border-transparent hover:border-border transition-colors duration-state-change" data-nav-link="predictive" href="#predictive">Predictive</a>
+<a class="nav-link px-sm py-xs rounded-sm font-label text-label-sm uppercase border border-transparent hover:border-border transition-colors duration-state-change" data-nav-link="agents" href="#agents">Operations</a>
+<a class="nav-link px-sm py-xs rounded-sm font-label text-label-sm uppercase border border-transparent hover:border-border transition-colors duration-state-change" data-nav-link="optimization" href="#optimization">Optimization</a>
+<a class="nav-link px-sm py-xs rounded-sm font-label text-label-sm uppercase border border-transparent hover:border-border transition-colors duration-state-change" data-nav-link="dispatch-log" href="#dispatch-log">Dispatch</a><a class="nav-link px-sm py-xs rounded-sm font-label text-label-sm uppercase border border-transparent hover:border-border transition-colors duration-state-change" data-nav-link="evacuation-overview" href="#evacuation-overview">Evacuation</a><a class="nav-link px-sm py-xs rounded-sm font-label text-label-sm uppercase border border-transparent hover:border-border transition-colors duration-state-change" data-nav-link="evaluation" href="#evaluation">Evaluation</a>
+<a class="nav-link px-sm py-xs rounded-sm font-label text-label-sm uppercase border border-transparent hover:border-border transition-colors duration-state-change" data-nav-link="system" href="#system">System</a>
+</nav>
+<div class="flex items-center gap-sm shrink-0 lg:hidden">
+<button aria-expanded="false" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-9 h-9 bg-surface-card text-on-surface-card border border-border-strong rounded-sm" id="mobile-nav-toggle" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">menu</span>
+</button>
+</div>
+<button aria-label="Account and sign out" class="material-symbols-outlined" id="exit" title="Account and sign out">account_circle</button></div>
+<nav aria-label="Mobile sections" class="hidden lg:hidden bg-surface-card border-t border-border px-md py-md" id="mobile-nav-drawer">
+<div class="grid grid-cols-2 gap-sm">
+<a class="mobile-nav-item px-sm py-sm border border-border rounded-sm font-label text-label-sm uppercase text-on-surface" href="#overview">Overview</a>
+<a class="mobile-nav-item px-sm py-sm border border-border rounded-sm font-label text-label-sm uppercase text-on-surface" href="#simulation">Live Simulation</a>
+<a class="mobile-nav-item px-sm py-sm border border-border rounded-sm font-label text-label-sm uppercase text-on-surface" href="#terrain">Terrain</a>
+<a class="mobile-nav-item px-sm py-sm border border-border rounded-sm font-label text-label-sm uppercase text-on-surface" href="#predictive">Predictive</a>
+<a class="mobile-nav-item px-sm py-sm border border-border rounded-sm font-label text-label-sm uppercase text-on-surface" href="#agents">Operations</a>
+<a class="mobile-nav-item px-sm py-sm border border-border rounded-sm font-label text-label-sm uppercase text-on-surface" href="#optimization">Optimization</a>
+<a class="mobile-nav-item px-sm py-sm border border-border rounded-sm font-label text-label-sm uppercase text-on-surface" data-nav-link="dispatch-log" href="#dispatch-log">Dispatch</a><a class="mobile-nav-item px-sm py-sm border border-border rounded-sm font-label text-label-sm uppercase text-on-surface" data-nav-link="evacuation-overview" href="#evacuation-overview">Evacuation</a><a class="mobile-nav-item px-sm py-sm border border-border rounded-sm font-label text-label-sm uppercase text-on-surface" href="#evaluation">Evaluation</a>
+<a class="mobile-nav-item px-sm py-sm border border-border rounded-sm font-label text-label-sm uppercase text-on-surface" href="#system">System</a>
+</div>
+</nav>
+</header>
+<main class="max-w-7xl mx-auto px-md lg:px-xl py-xl lg:py-2xl flex flex-col gap-section">
+<section class="scroll-mt-20 flex flex-col gap-xl" id="overview">
+<div class="flex flex-col gap-md max-w-3xl">
+<span class="brush-highlight brush-hero font-display text-display-xl">THE FIRELINE</span><h1 class="font-headline text-headline-md text-primary text-balance">
+          Wildfire simulation · Ooty, Tamil Nadu
+        </h1>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty"><span id="brief">Loading the latest simulation…</span><br><span id="conditions">Checking Ooty weather…</span> <a class="link" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Area affected</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-secondary text-on-surface border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">landscape</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-burned-area">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">Includes burned and burning land.</p>
+</div>
+</article>
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Burning now</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-fire-container text-on-fire-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-active-fire">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">Each map square covers one hectare.</p>
+</div>
+</article>
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Firebreak coverage</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-primary-container text-on-primary-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-containment">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">Share of the active front protected by firebreaks.</p>
+</div>
+</article>
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Crews ready</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-safe-container text-on-safe-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">fire_truck</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-units">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">Crews available for an assignment.</p>
+</div>
+</article>
+</div>
+</section>
+<section class="scroll-mt-20 border-t border-border-strong pt-2xl flex flex-col gap-lg" id="simulation">
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="flex flex-col gap-xs">
+<h2 class="brush-highlight brush-gold-sage font-headline text-headline-lg text-on-surface">Live Wildfire Simulation</h2>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose"><span id="progress">Start the simulation to see how the fire spreads.</span> Select a spot on the map to explore it.</p>
+</div>
+<div class="flex flex-wrap items-center gap-md bg-surface-card border border-border rounded px-md py-sm">
+<div class="flex items-center gap-xs">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-safe-container text-on-safe-container border border-border">
+<span class="material-symbols-outlined text-[15px]">forest</span>
+</span>
+<span class="font-mono text-mono-sm text-on-surface">UNBURNED</span>
+</div>
+<div class="flex items-center gap-xs">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-fire-container text-on-fire-container border border-border">
+<span class="material-symbols-outlined text-[15px]">local_fire_department</span>
+</span>
+<span class="font-mono text-mono-sm text-on-surface">BURNING</span>
+</div>
+<div class="flex items-center gap-xs">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-surface-secondary text-on-surface border border-border">
+<span class="material-symbols-outlined text-[15px]">park</span>
+</span>
+<span class="font-mono text-mono-sm text-on-surface">BURNED</span>
+</div>
+<div class="flex items-center gap-xs">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-primary-container text-on-primary-container border border-border">
+<span class="material-symbols-outlined text-[15px]">shield</span>
+</span>
+<span class="font-mono text-mono-sm text-on-surface">FIREBREAK</span>
+</div>
+</div>
+</header><details id="settings"><summary id="summary">Scenario settings</summary><p class="small"><span id="weather-note"></span> <button type="button" class="link" id="use-weather" disabled>Use current weather</button> <label><input type="checkbox" id="track-wind"> Follow Ooty wind in this tab</label></p><form class="line" id="configure">
+<label>Start cell<input id="origin" max="4095" min="0" required="" type="number"/></label>
+<label>Wind (m/s)<input id="speed" step="0.01" max="25" min="0" required="" type="number"/></label>
+<label>Wind travels toward (°)<input id="bearing" max="359" min="0" required="" type="number"/></label>
+<label>Humidity (%)<input id="humidity" max="100" min="0" required="" type="number"/></label>
+<label>Repeat code<input id="seed" max="999999" min="0" required="" type="number"/></label>
+<button class="secondary" type="button" id="wind-now">Change wind now</button><button class="primary">Apply new scenario</button></form><p class="small">Change wind now updates only wind and keeps the fire history. 0° is north and 90° is east. Keep the same repeat code to compare runs. The fire starts here and in nearby squares with vegetation.</p></details>
+<div class="bg-surface-card border border-border-strong rounded p-md flex flex-col gap-md">
+<div class="flex flex-wrap items-center justify-between gap-md">
+<div class="flex flex-wrap items-center gap-sm">
+<button class="magnetic-btn inline-flex items-center gap-xs px-md py-sm bg-primary text-on-primary border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-on-primary-container transition-colors duration-state-change" id="btn-sim-start" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">play_arrow</span>
+<span>Start Simulation</span>
+</button>
+<button class="inline-flex items-center gap-xs px-md py-sm bg-surface-card text-on-surface-card border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-surface-secondary disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-state-change" disabled="" id="btn-sim-pause" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">pause</span>
+<span>Pause</span>
+</button>
+<button class="inline-flex items-center gap-xs px-md py-sm bg-surface-card text-on-surface-card border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-surface-secondary disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-state-change" disabled="" id="btn-sim-resume" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">resume</span>
+<span>Resume</span>
+</button>
+<button class="inline-flex items-center gap-xs px-md py-sm bg-surface-card text-on-surface-card border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-surface-secondary transition-colors duration-state-change" id="btn-sim-step" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">skip_next</span>
+<span>Step Forward</span>
+</button>
+<button aria-label="Hold for 1.5 seconds to Reset Simulation" class="hold-confirm-btn inline-flex items-center gap-xs px-md py-sm bg-fire text-on-fire border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-fire-container hover:text-on-fire-container transition-colors duration-state-change" data-hold-action="reset-sim" id="btn-sim-reset" type="button">
+<span aria-hidden="true" class="hold-confirm-fill"></span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm relative z-10">restart_alt</span>
+<span class="hold-label relative z-10">Hold to Reset</span>
+</button>
+<button aria-label="Hold for 1.5 seconds to Clear Simulation Data" class="hold-confirm-btn inline-flex items-center gap-xs px-md py-sm bg-surface-card text-on-fire-container border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-fire-container transition-colors duration-state-change" data-hold-action="clear-data" id="btn-sim-clear" type="button">
+<span aria-hidden="true" class="hold-confirm-fill"></span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm relative z-10">delete_sweep</span>
+<span class="hold-label relative z-10">Hold to Clear Data</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-md">
+<div class="flex items-center gap-xs">
+<label class="font-label text-label-sm uppercase text-on-surface-muted" for="sim-speed-select">Speed</label>
+<select class="bg-surface border border-border-strong rounded-sm font-mono text-mono-sm px-sm py-xs text-on-surface" id="sim-speed-select">
+<option value="900">1.0x</option>
+<option value="450">2.0x</option>
+<option value="200">4.0x</option>
+</select>
+</div>
+<div class="flex items-center gap-md border-l border-border pl-md font-mono text-mono-sm tabular-nums">
+<span>STEP: <strong id="sim-step-val">00</strong> / 18</span>
+<span>ELAPSED: <strong id="sim-time-val">T+000 min</strong></span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md items-center pt-sm border-t border-border">
+<div class="lg:col-span-7 flex items-center gap-md">
+<label class="font-label text-label-sm uppercase text-on-surface-muted shrink-0" for="sim-timeline-slider">Replay · 10 min per step</label>
+<input class="w-full cursor-pointer" id="sim-timeline-slider" max="18" min="0" step="1" type="range" value="0"/>
+</div>
+<div class="lg:col-span-5 flex flex-wrap items-center justify-start lg:justify-end gap-md font-mono text-mono-sm tabular-nums">
+<span class="px-sm py-xs bg-fire-container text-on-fire-container border border-border rounded-sm">BURNING: <strong id="count-burning">0</strong></span>
+<span class="px-sm py-xs bg-dark-panel text-on-dark-panel border border-border-strong rounded-sm">BURNED: <strong id="count-burned">0</strong></span>
+<span class="px-sm py-xs bg-primary-container text-on-primary-container border border-border rounded-sm">FIREBREAKS: <strong id="count-contained">0</strong></span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-8 bg-surface-card border border-border-strong rounded p-md flex flex-col gap-md">
+<div class="flex flex-wrap items-center justify-between gap-sm pb-sm border-b border-border">
+<div class="flex flex-wrap items-center gap-xs">
+<button aria-label="Zoom in" class="inline-flex items-center justify-center w-8 h-8 bg-surface border border-border-strong rounded-sm hover:bg-surface-secondary" id="map-zoom-in" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">add</span>
+</button>
+<button aria-label="Zoom out" class="inline-flex items-center justify-center w-8 h-8 bg-surface border border-border-strong rounded-sm hover:bg-surface-secondary" id="map-zoom-out" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">remove</span>
+</button>
+<button class="inline-flex items-center gap-xs px-sm h-8 bg-surface border border-border-strong rounded-sm font-label text-label-sm uppercase hover:bg-surface-secondary" id="map-reset-view" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">center_focus_strong</span>
+<span>Reset View</span>
+</button>
+<button aria-pressed="false" class="inline-flex items-center gap-xs px-sm h-8 bg-surface border border-border-strong rounded-sm font-label text-label-sm uppercase hover:bg-surface-secondary" id="map-toggle-pan" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">pan_tool</span>
+<span>Pan</span>
+</button>
+<div class="inline-flex items-center gap-xs px-sm h-8 bg-surface border border-border rounded-sm">
+<span class="font-label text-label-sm uppercase text-on-surface">Grid</span>
+<button aria-checked="true" aria-label="Toggle grid lines" class="squash-toggle-track" id="map-toggle-grid" role="switch" type="button">
+<span aria-hidden="true" class="squash-toggle-thumb"></span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-xs">
+<label class="font-label text-label-sm uppercase text-on-surface-muted" for="sim-layer-select">Map layer</label>
+<select class="bg-surface border border-border-strong rounded-sm font-body text-body-sm px-sm py-xs text-on-surface" id="sim-layer-select">
+<option value="fire">Fire Activity</option>
+<option value="outlook">Next 2 hours · 100 runs</option>
+<option value="corridors">Spread corridors</option>
+<option value="terrain">Composite Terrain</option>
+<option value="elevation">Elevation</option><option value="slope">Terrain Slope</option>
+<option value="fuel">Vegetation Density</option>
+<option value="moisture">Fuel moisture</option>
+<option value="vulnerability">Vulnerability</option>
+</select>
+<div class="inline-flex items-center gap-xs px-sm py-xs bg-surface border border-border rounded-sm">
+<span class="font-label text-label-sm uppercase text-on-surface">Firefighting crews</span>
+<button aria-checked="true" aria-label="Toggle firefighting units layer" class="squash-toggle-track" id="layer-agents-toggle" role="switch" type="button">
+<span aria-hidden="true" class="squash-toggle-thumb"></span>
+</button>
+</div>
+<div class="inline-flex items-center gap-xs px-sm py-xs bg-surface border border-border rounded-sm">
+<span class="font-label text-label-sm uppercase text-on-surface">Fire Spread Risk</span>
+<button aria-checked="false" aria-label="Toggle fire spread risk overlay" class="squash-toggle-track" id="layer-prob-toggle" role="switch" type="button">
+<span aria-hidden="true" class="squash-toggle-thumb"></span>
+</button>
+</div>
+</div>
+</div>
+<div class="relative bg-surface-secondary border border-border rounded overflow-hidden flex items-center justify-center">
+<div aria-label="Ooty sim map" class="map" id="sim-canvas" role="region"></div>
+</div>
+<div class="line small"><span>Ooty · 6.4 km × 6.4 km · Simulated fire and terrain</span><button class="link" id="sat">Show satellite points</button></div><p class="small" id="satinfo"></p><p class="small" id="legend"></p>
+</div>
+<aside class="lg:col-span-4 bg-surface-card border border-border-strong rounded p-lg flex flex-col gap-md">
+<header class="flex items-center justify-between border-b border-border pb-sm flex-wrap">
+<div>
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Selected location</span>
+<h3 class="font-mono text-headline-md text-on-surface tabular-nums" id="inspector-cell-id">—</h3>
+</div>
+<span class="px-sm py-xs bg-safe-container text-on-safe-container border border-border-strong rounded-sm font-mono text-mono-sm uppercase" id="inspector-state-badge">—</span>
+</header>
+<dl class="grid grid-cols-2 gap-sm">
+<div class="bg-surface p-sm border border-border rounded-sm">
+<dt class="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1"><span aria-hidden="true" class="material-symbols-outlined text-[14px] text-on-surface-muted">location_on</span>Map square</dt>
+<dd class="font-mono text-mono-md text-on-surface tabular-nums" id="inspector-coords">—</dd>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<dt class="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1"><span aria-hidden="true" class="material-symbols-outlined text-[14px] text-on-surface-muted">landscape</span>Elevation</dt>
+<dd class="font-mono text-mono-md text-on-surface tabular-nums" id="inspector-elev">—</dd>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<dt class="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1"><span aria-hidden="true" class="material-symbols-outlined text-[14px] text-on-surface-muted">trending_up</span>Terrain Slope</dt>
+<dd class="font-mono text-mono-md text-on-surface tabular-nums" id="inspector-slope">—</dd>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<dt class="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1"><span aria-hidden="true" class="material-symbols-outlined text-[14px] text-primary">forest</span>Vegetation Density</dt>
+<dd class="font-mono text-mono-md text-on-surface tabular-nums" id="inspector-fuel">—</dd>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<dt class="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1"><span aria-hidden="true" class="material-symbols-outlined text-[14px] text-primary">water_drop</span>Fuel moisture</dt>
+<dd class="font-mono text-mono-md text-on-surface tabular-nums" id="inspector-moisture">—</dd>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<dt class="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1"><span aria-hidden="true" class="material-symbols-outlined text-[14px] text-on-warning-container">warning</span>Vulnerability</dt>
+<dd class="font-mono text-mono-md text-on-surface tabular-nums" id="inspector-vuln">—</dd>
+</div>
+</dl>
+<div class="bg-dark-panel text-on-dark-panel p-md rounded-sm border border-border-strong flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<span class="font-label text-label-sm uppercase text-dark-panel-muted">Fire Spread Risk</span>
+<span class="font-mono text-title-sm text-on-dark-panel tabular-nums" id="inspector-prob">—</span>
+</div>
+<div class="w-full h-2 bg-surface-secondary/20 rounded-none overflow-hidden">
+<div class="h-full bg-fire" id="inspector-prob-bar" style="width: 64.2%;"></div>
+</div>
+<p class="font-body text-body-sm text-dark-panel-muted"><span id="why"></span></p>
+</div>
+<div class="line"><span class="small" id="coords"></span><button aria-label="Save or unsave cell" class="material-symbols-outlined" id="star" title="Save or unsave cell">favorite</button></div><form class="line" id="find"><input aria-label="Cell ID or row and column" id="search" placeholder="Cell ID or row, col" required=""/><button class="link">Find</button></form><div class="small" id="saved"></div><button class="secondary" id="ignite">Use as starting point</button></aside>
+</div>
+</section>
+<section class="scroll-mt-20 border-t border-border-strong pt-2xl flex flex-col gap-lg" id="terrain">
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="flex flex-col gap-xs">
+<h2 class="brush-highlight brush-forest-sage font-headline text-headline-lg text-on-surface">Terrain and vegetation</h2>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose">
+            Choose a layer to see where land is steep, vegetation is dense or vegetation is dry. These are scenario values placed over the Ooty map.
+          </p>
+</div>
+<div aria-label="Terrain visualization layers" class="flex flex-wrap gap-xs" role="tablist">
+<button class="terrain-tab px-sm py-xs bg-primary text-on-primary border border-border-strong rounded-sm font-label text-label-sm uppercase" data-terrain-layer="elevation" type="button">Elevation</button>
+<button class="terrain-tab px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-label text-label-sm uppercase" data-terrain-layer="slope" type="button">Terrain Slope</button>
+<button class="terrain-tab px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-label text-label-sm uppercase" data-terrain-layer="fuel" type="button">Vegetation Density</button>
+<button class="terrain-tab px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-label text-label-sm uppercase" data-terrain-layer="moisture" type="button">Fuel moisture</button>
+<button class="terrain-tab px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-label text-label-sm uppercase" data-terrain-layer="vulnerability" type="button">Vulnerability</button>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-7 bg-surface-card border border-border-strong rounded p-md flex flex-col gap-md">
+<div class="flex items-center justify-between border-b border-border pb-sm">
+<h3 class="font-headline text-title-sm text-on-surface" id="terrain-layer-title">Height above sea level</h3>
+<span class="font-mono text-mono-sm text-on-surface-muted">64 × 64 GRID</span>
+</div>
+<div class="bg-surface-secondary border border-border rounded flex items-center justify-center p-sm">
+<div aria-label="Ooty terrain map" class="map" id="terrain-canvas" role="region"></div>
+</div>
+<div class="flex items-center justify-between gap-md pt-xs">
+<span class="font-mono text-mono-sm text-on-surface tabular-nums" id="terrain-legend-min">1,420 m</span>
+<div class="flex-1 h-3 border border-border-strong rounded-none" id="terrain-legend-bar" style="background: linear-gradient(90deg, #EAEAE3, #8DAA91, #285943);"></div>
+<span class="font-mono text-mono-sm text-on-surface tabular-nums" id="terrain-legend-max">2,280 m</span>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col gap-md">
+<div class="grid grid-cols-2 gap-md">
+<article class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Min Elevation</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-muted">landscape</span>
+</div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">—</p>
+</article>
+<article class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Max Elevation</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-muted">terrain</span>
+</div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">—</p>
+</article>
+<article class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Avg Elevation</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-muted">height</span>
+</div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">—</p>
+</article>
+<article class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Avg Vegetation Density</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary">forest</span>
+</div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">—</p>
+</article>
+<article class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Avg fuel moisture</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary">water_drop</span>
+</div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">—</p>
+</article>
+<article class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Highly vulnerable area</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-fire-container">warning</span>
+</div>
+<p class="font-headline text-headline-md text-on-fire-container tabular-nums mt-xs">—</p>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section class="scroll-mt-20 border-t border-border-strong pt-2xl flex flex-col gap-lg" id="predictive">
+<header class="flex flex-col gap-xs">
+<h2 class="brush-highlight brush-olive-gold font-headline text-headline-lg text-on-surface">Fire risk outlook</h2>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose">
+          <span id="forecast"></span>
+        </p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-7 bg-surface-card border border-border-strong rounded p-lg flex flex-col gap-lg">
+<div class="flex flex-wrap items-center justify-between gap-sm border-b border-border pb-md">
+<div>
+<h3 class="font-headline text-headline-md text-on-surface inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm text-primary">analytics</span>
+                Fire Spread Prediction
+              </h3>
+<p class="font-body text-body-sm text-on-surface-muted mt-xs">
+                Risk levels compare locations next to the simulated fire. <button id="modelDetails" class="link">Model test results</button>
+              </p>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-sm">
+<div class="bg-surface p-sm border border-border rounded-sm">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">At risk</span>
+<p class="font-mono text-title-sm text-on-surface tabular-nums mt-xs">—</p>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">High risk</span>
+<p class="font-mono text-title-sm text-on-surface tabular-nums mt-xs">—</p>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Moderate</span>
+<p class="font-mono text-title-sm text-on-surface tabular-nums mt-xs">—</p>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Lower risk</span>
+<p class="font-mono text-title-sm text-on-surface tabular-nums mt-xs">—</p>
+</div>
+<div class="bg-primary-container p-sm border border-border-strong rounded-sm">
+<span class="font-label text-label-sm uppercase text-on-primary-container">Peak risk</span>
+<p class="font-mono text-title-sm text-on-primary-container tabular-nums mt-xs">—</p>
+</div>
+</div>
+<div>
+<h4 class="font-label text-label-md uppercase text-on-surface mb-sm">What affects spread?</h4>
+<div class="border border-border rounded overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary border-b border-border">
+<th class="px-md py-xs font-label text-label-sm uppercase text-on-surface-muted">#</th>
+<th class="px-md py-xs font-label text-label-sm uppercase text-on-surface-muted">Factor</th>
+<th class="px-md py-xs font-label text-label-sm uppercase text-on-surface-muted">How it matters</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border font-body text-body-sm">
+<tr>
+<td class="px-md py-xs font-mono text-mono-sm text-on-surface-muted">01</td>
+<td class="px-md py-xs font-semibold text-on-surface"><span class="inline-flex items-center gap-xs"><span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary">forest</span>Vegetation Density</span></td>
+<td class="px-md py-xs text-on-surface-muted">Dense vegetation provides more fuel.</td>
+</tr>
+<tr>
+<td class="px-md py-xs font-mono text-mono-sm text-on-surface-muted">02</td>
+<td class="px-md py-xs font-semibold text-on-surface"><span class="inline-flex items-center gap-xs"><span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary">water_drop</span>Fuel moisture</span></td>
+<td class="px-md py-xs text-on-surface-muted">Wet vegetation is harder to ignite.</td>
+</tr>
+<tr>
+<td class="px-md py-xs font-mono text-mono-sm text-on-surface-muted">03</td>
+<td class="px-md py-xs font-semibold text-on-surface"><span class="inline-flex items-center gap-xs"><span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-muted">landscape</span>Terrain Slope</span></td>
+<td class="px-md py-xs text-on-surface-muted">Fire can spread faster uphill.</td>
+</tr>
+<tr>
+<td class="px-md py-xs font-mono text-mono-sm text-on-surface-muted">04</td>
+<td class="px-md py-xs font-semibold text-on-surface"><span class="inline-flex items-center gap-xs"><span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-muted">air</span>Wind Influence</span></td>
+<td class="px-md py-xs text-on-surface-muted">Wind can push flames toward nearby ground.</td>
+</tr>
+<tr>
+<td class="px-md py-xs font-mono text-mono-sm text-on-surface-muted">05</td>
+<td class="px-md py-xs font-semibold text-on-surface"><span class="inline-flex items-center gap-xs"><span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-fire-container">local_fire_department</span>Distance to Nearby Fire</span></td>
+<td class="px-md py-xs text-on-surface-muted">Closer locations are more exposed.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col gap-md">
+<article class="bg-dark-panel text-on-dark-panel border border-border-strong rounded p-lg flex flex-col gap-sm">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-dark-panel-muted inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-warning">notifications_active</span>
+                Where the fire starts
+              </h3>
+<span class="px-sm py-xs bg-surface-secondary text-on-surface rounded-sm font-mono text-mono-sm uppercase">SCENARIO</span>
+</header>
+<p class="font-body text-body-sm text-on-dark-panel">
+              You choose the starting point. The model estimates how fire might spread from there.
+            </p>
+</article>
+<article class="bg-surface-card border border-border-strong rounded p-lg flex flex-col gap-md">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-headline text-title-sm text-on-surface inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm text-on-warning-container">warning</span>
+                Terrain vulnerability
+              </h3>
+</header>
+<p class="font-body text-body-sm text-on-surface-muted">
+              Hectares grouped by how vulnerable the terrain is, whether or not a fire is nearby.
+            </p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-xs">
+<div class="p-sm bg-safe-container border border-border rounded-sm text-center">
+<div class="font-label text-label-sm uppercase text-on-safe-container">Low</div>
+<div class="font-mono text-mono-md text-on-safe-container tabular-nums">—</div>
+</div>
+<div class="p-sm bg-surface-secondary border border-border rounded-sm text-center">
+<div class="font-label text-label-sm uppercase text-on-surface">Moderate</div>
+<div class="font-mono text-mono-md text-on-surface tabular-nums">—</div>
+</div>
+<div class="p-sm bg-warning-container border border-border rounded-sm text-center">
+<div class="font-label text-label-sm uppercase text-on-warning-container">High</div>
+<div class="font-mono text-mono-md text-on-warning-container tabular-nums">—</div>
+</div>
+<div class="p-sm bg-fire-container border border-border rounded-sm text-center">
+<div class="font-label text-label-sm uppercase text-on-fire-container">Critical</div>
+<div class="font-mono text-mono-md text-on-fire-container tabular-nums">—</div>
+</div>
+</div>
+</article>
+<article class="bg-surface-card border border-border rounded p-lg flex flex-col gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface">Spread risk along the fire edge</h3>
+<div class="flex flex-col gap-xs font-mono text-mono-sm tabular-nums">
+<div class="flex items-center gap-sm">
+<span class="w-20 text-on-surface-muted">Lower</span>
+<div class="flex-1 h-3 bg-surface-secondary border border-border"><div class="h-full bg-safe" style="width: 0%;"></div></div>
+<span class="w-10 text-right">—</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="w-20 text-on-surface-muted">Moderate</span>
+<div class="flex-1 h-3 bg-surface-secondary border border-border"><div class="h-full bg-warning" style="width: 0%;"></div></div>
+<span class="w-10 text-right">—</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="w-20 text-on-surface-muted">High</span>
+<div class="flex-1 h-3 bg-surface-secondary border border-border"><div class="h-full bg-fire" style="width: 0%;"></div></div>
+<span class="w-10 text-right">—</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="scroll-mt-20 border-t border-border-strong pt-2xl flex flex-col gap-lg" id="agents">
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="flex flex-col gap-xs">
+<h2 class="brush-highlight brush-forest-sage font-headline text-headline-lg text-on-surface">Firefighting Operations</h2>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose">
+            Follow each crew. Solid lines show where crews have been. Dashed lines point to their next assignment.
+          </p>
+</div>
+<div class="flex flex-wrap gap-xs">
+<button class="agent-filter-btn px-sm py-xs bg-primary text-on-primary border border-border-strong rounded-sm font-mono text-mono-sm uppercase" data-agent-filter="ALL" type="button">ALL (6)</button>
+<button class="agent-filter-btn px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-mono text-mono-sm uppercase" data-agent-filter="CONTAINING" type="button">AT FIREBREAK</button>
+<button class="agent-filter-btn px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-mono text-mono-sm uppercase" data-agent-filter="MOVING" type="button">MOVING</button>
+<button class="agent-filter-btn px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-mono text-mono-sm uppercase" data-agent-filter="AVAILABLE" type="button">AVAILABLE</button>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-5 bg-surface-card border border-border-strong rounded p-md flex flex-col gap-sm">
+<div class="flex items-center justify-between border-b border-border pb-sm">
+<h3 class="font-headline text-title-sm text-on-surface inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm text-primary">my_location</span>
+              Crew positions and paths
+            </h3>
+<span class="font-mono text-mono-sm text-on-surface-muted">PATHS + ZONES</span>
+</div>
+<div class="bg-surface-secondary border border-border rounded flex items-center justify-center p-sm">
+<div aria-label="Ooty agent map" class="map" id="agent-canvas" role="region"></div>
+</div>
+</div>
+<div class="lg:col-span-7 bg-surface-card border border-border-strong rounded overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary border-b border-border">
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Crew</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Location</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Target</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Status</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Travel</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Capacity / Rest</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Mission</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border font-mono text-mono-sm tabular-nums" id="agent-table-body">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="scroll-mt-20 border-t border-border-strong pt-2xl flex flex-col gap-lg" id="optimization">
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="flex flex-col gap-xs">
+<h2 class="brush-highlight brush-gold-sage font-headline text-headline-lg text-on-surface">Resource Optimization</h2>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose">
+            <span id="allocation"></span> <span id="benefit"></span> <a href="#simulation" class="link" id="see-forecast" hidden>View forecast map</a>
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-sm">
+<button type="button" class="primary" id="adaptive">Adaptive crews</button>
+<button class="magnetic-btn inline-flex items-center gap-xs px-md py-sm bg-primary text-on-primary border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-on-primary-container transition-colors duration-state-change" id="btn-opt-run" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">tune</span>
+<span>Perimeter crews</span>
+</button>
+<button class="inline-flex items-center gap-xs px-md py-sm bg-surface-card text-on-surface-card border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-surface-secondary transition-colors duration-state-change" id="btn-opt-recalc" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">refresh</span>
+<span>Recalculate</span>
+</button>
+<button aria-label="Hold for 1.5 seconds to Reset Agent Allocation" class="hold-confirm-btn inline-flex items-center gap-xs px-md py-sm bg-fire text-on-fire border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-fire-container hover:text-on-fire-container transition-colors duration-state-change" data-hold-action="reset-opt" id="btn-opt-reset" type="button">
+<span aria-hidden="true" class="hold-confirm-fill"></span>
+<span class="hold-label relative z-10">Hold to Reset Allocation</span>
+</button>
+</div>
+</header>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-md">
+<div class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Total crews</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-muted">fire_truck</span>
+</div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums mt-xs" id="opt-total-units">—</p>
+</div>
+<div class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Deployed</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary">shield</span>
+</div>
+<p class="font-headline text-headline-md text-primary tabular-nums mt-xs" id="opt-deployed-units">—</p>
+</div>
+<div class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Available</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-safe">check_circle</span>
+</div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums mt-xs" id="opt-available-units">—</p>
+</div>
+<div class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Locations at risk</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-fire-container">warning</span>
+</div>
+<p class="font-headline text-headline-md text-on-fire-container tabular-nums mt-xs" id="opt-priority-cells">—</p>
+</div>
+<div class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Assigned Targets</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-muted">gps_fixed</span>
+</div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums mt-xs" id="opt-assigned-targets">—</p>
+</div>
+<div class="bg-surface-card border border-border rounded p-md">
+<div class="flex items-center justify-between gap-xs">
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Crews busy</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-muted">speed</span>
+</div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums mt-xs" id="opt-utilization">—</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-5 bg-surface-card border border-border-strong rounded p-md flex flex-col gap-sm">
+<div class="flex items-center justify-between border-b border-border pb-sm">
+<h3 class="font-headline text-title-sm text-on-surface inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm text-on-fire-container">location_on</span>
+              Priority locations &amp; firebreaks
+            </h3>
+<span class="font-mono text-mono-sm text-on-surface-muted">CREW ASSIGNMENTS</span>
+</div>
+<div class="bg-surface-secondary border border-border rounded flex items-center justify-center p-sm">
+<div aria-label="Ooty opt map" class="map" id="opt-canvas" role="region"></div>
+</div>
+</div>
+<div class="lg:col-span-7 bg-surface-card border border-border-strong rounded overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary border-b border-border">
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Target</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Crew</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Priority</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Distance</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border font-mono text-mono-sm tabular-nums" id="opt-table-body">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-xl border-t border-border-strong pt-2xl scroll-mt-20" id="dispatch-log">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="flex flex-col gap-sm max-w-3xl">
+<h1 class="brush-highlight brush-hero font-headline text-headline-lg text-on-surface tracking-tight text-balance">
+            Crew assignments &amp; alerts
+          </h1>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty">
+            Newest updates appear first. Select a row for the details, then mark it as reviewed.
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-sm shrink-0">
+<button class="magnetic-btn inline-flex items-center gap-xs px-md py-sm bg-primary text-on-primary border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-on-primary-container transition-colors duration-state-change" id="btn-sim-dispatch" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">send</span>
+<span>Issue Dispatch</span>
+</button>
+<button class="inline-flex items-center gap-xs px-md py-sm bg-surface-card text-on-surface-card border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-surface-secondary transition-colors duration-state-change" id="btn-ack-all" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">done_all</span>
+<span>Review all</span>
+</button>
+</div>
+</div><div class="line" id="commandbar"><label>Crew<select id="unit"></select></label><label>Firebreak location<select id="target"></select></label><span class="small" id="permissions"></span></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Crews en route</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-primary-container text-on-primary-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">fire_truck</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-active-dispatches">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">Crews on the way to build a firebreak.</p>
+</div>
+</article>
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Awaiting review</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-fire-container text-on-fire-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">notifications_active</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-fire-container tabular-nums" id="kpi-unack-alerts">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">Events awaiting review.</p>
+</div>
+</article>
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Average distance left</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-warning-container text-on-warning-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-response-time">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">Straight-line distance to a target.</p>
+</div>
+</article>
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Firebreaks built</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-safe-container text-on-safe-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-confirmations">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">Locations protected so far.</p>
+</div>
+</article>
+</div>
+<div class="bg-surface-card border border-border-strong rounded p-md flex flex-wrap items-center justify-between gap-md">
+<div aria-label="Filter log by event type" class="flex flex-wrap items-center gap-xs" role="group">
+<button class="log-filter-btn px-sm py-xs bg-primary text-on-primary border border-border-strong rounded-sm font-mono text-mono-sm uppercase" data-log-filter="ALL" type="button">ALL EVENTS</button>
+<button class="log-filter-btn px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-mono text-mono-sm uppercase" data-log-filter="CRITICAL" type="button">CRITICAL</button>
+<button class="log-filter-btn px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-mono text-mono-sm uppercase" data-log-filter="DISPATCH" type="button">DISPATCH</button>
+<button class="log-filter-btn px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-mono text-mono-sm uppercase" data-log-filter="CONTAINED" type="button">FIREBREAK</button>
+<button class="log-filter-btn px-sm py-xs bg-surface-card text-on-surface border border-border-strong rounded-sm font-mono text-mono-sm uppercase" data-log-filter="COOLDOWN" type="button">RESTING</button>
+</div>
+<div class="flex items-center gap-sm">
+<label class="font-label text-label-sm uppercase text-on-surface-muted" for="unit-filter-select">Crew</label>
+<select class="bg-surface border border-border-strong rounded-sm font-mono text-mono-sm px-sm py-xs text-on-surface" id="unit-filter-select">
+<option value="ALL">All crews (6)</option>
+<option value="UNIT-ALPHA-01">UNIT-ALPHA-01</option>
+<option value="UNIT-BRAVO-02">UNIT-BRAVO-02</option>
+<option value="UNIT-CHARLIE-03">UNIT-CHARLIE-03</option>
+<option value="UNIT-DELTA-04">UNIT-DELTA-04</option>
+<option value="UNIT-ECHO-05">UNIT-ECHO-05</option>
+<option value="UNIT-FOXTROT-06">UNIT-FOXTROT-06</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-8 bg-surface-card border border-border-strong rounded overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary border-b border-border">
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">Time</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">Event ID</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">Crew</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">Type</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">Target</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">Summary</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">State</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border font-mono text-mono-sm tabular-nums" id="dispatch-table-body">
+</tbody>
+</table>
+</div>
+<aside class="lg:col-span-4 bg-surface-card border border-border-strong rounded p-lg flex flex-col gap-md">
+<header class="flex items-center justify-between border-b border-border pb-sm">
+<div>
+<span class="font-label text-label-sm uppercase text-on-surface-muted">Selected update</span>
+<h2 class="font-mono text-headline-md text-on-surface tabular-nums" id="insp-event-id">—</h2>
+</div>
+<span class="px-sm py-xs bg-fire-container text-on-fire-container border border-border-strong rounded-sm font-mono text-mono-sm uppercase" id="insp-type-badge">—</span>
+</header>
+<div class="bg-dark-panel text-on-dark-panel p-md rounded-sm border border-border-strong flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<span class="font-label text-label-sm uppercase text-dark-panel-muted inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-[15px] text-warning">notifications_active</span>
+                What happened
+              </span>
+<span class="font-mono text-mono-sm text-dark-panel-muted tabular-nums" id="insp-timestamp">—</span>
+</div>
+<p class="font-body text-body-sm text-on-dark-panel" id="insp-rationale">—</p>
+</div>
+<dl class="grid grid-cols-2 gap-sm">
+<div class="bg-surface p-sm border border-border rounded-sm">
+<dt class="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1"><span aria-hidden="true" class="material-symbols-outlined text-[14px] text-primary">fire_truck</span>Assigned crew</dt>
+<dd class="font-mono text-mono-md text-on-surface tabular-nums" id="insp-unit">—</dd>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<dt class="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1"><span aria-hidden="true" class="material-symbols-outlined text-[14px] text-on-surface-muted">location_on</span>Target</dt>
+<dd class="font-mono text-mono-md text-on-surface tabular-nums" id="insp-target">—</dd>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<dt class="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1"><span aria-hidden="true" class="material-symbols-outlined text-[14px] text-on-surface-muted">directions_run</span>Distance</dt>
+<dd class="font-mono text-mono-md text-on-surface tabular-nums" id="insp-travel">—</dd>
+</div>
+<div class="bg-surface p-sm border border-border rounded-sm">
+<dt class="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1"><span aria-hidden="true" class="material-symbols-outlined text-[14px] text-primary">water_drop</span>Crew capacity</dt>
+<dd class="font-mono text-mono-md text-on-surface tabular-nums" id="insp-capacity">—</dd>
+</div>
+</dl>
+<footer class="pt-sm border-t border-border flex items-center justify-between gap-sm">
+<span class="font-mono text-mono-sm text-on-fire-container uppercase" id="insp-ack-label">—</span>
+<button class="px-md py-sm bg-primary text-on-primary border border-border-strong rounded-sm font-label text-label-sm uppercase hover:bg-on-primary-container transition-colors duration-state-change" id="btn-ack-single" type="button">
+              Mark reviewed
+            </button>
+</footer>
+</aside>
+</div>
+</section><section class="border-t border-border-strong pt-2xl flex flex-col gap-lg border-t border-border-strong pt-2xl scroll-mt-20">
+<header class="flex flex-col gap-xs">
+<h2 class="brush-highlight brush-olive-gold font-headline text-headline-lg text-on-surface">How crews are assigned</h2>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose">
+          Perimeter crews work along the current fire edge. Adaptive crews also look ahead for paths that carry fire further and check whether a crew can arrive in time.
+        </p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<article class="bg-surface-card border border-border rounded p-lg flex flex-col gap-sm">
+<div class="flex items-center justify-between gap-sm">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-fire-container text-on-fire-container border border-border">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+</span>
+<span class="font-mono text-mono-sm text-on-fire-container uppercase">HIGH RISK</span>
+</div>
+<h3 class="font-headline text-title-sm text-on-surface">Urgent assignments</h3>
+<p class="font-body text-body-sm text-on-surface-muted">
+            Urgent updates flag assignments near a high-risk location.
+          </p>
+</article>
+<article class="bg-surface-card border border-border rounded p-lg flex flex-col gap-sm">
+<div class="flex items-center justify-between gap-sm">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-warning-container text-on-warning-container border border-border">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</span>
+<span class="font-mono text-mono-sm text-on-warning-container uppercase">TERRAIN</span>
+</div>
+<h3 class="font-headline text-title-sm text-on-surface">Vulnerable ground</h3>
+<p class="font-body text-body-sm text-on-surface-muted">
+            Higher vulnerability increases priority alongside spread risk and travel distance.
+          </p>
+</article>
+<article class="bg-surface-card border border-border rounded p-lg flex flex-col gap-sm">
+<div class="flex items-center justify-between gap-sm">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary-container text-on-primary-container border border-border">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+</span>
+<span class="font-mono text-mono-sm text-primary uppercase">10 MIN REST</span>
+</div>
+<h3 class="font-headline text-title-sm text-on-surface">Crew recovery</h3>
+<p class="font-body text-body-sm text-on-surface-muted">
+            Crews recover for ten simulated minutes before receiving new assignments.
+          </p>
+</article>
+</div>
+</section><section class="flex flex-col gap-xl border-t border-border-strong pt-2xl scroll-mt-20" id="evacuation-overview">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="flex flex-col gap-sm max-w-3xl">
+<h1 class="brush-highlight brush-hero font-headline text-headline-lg text-on-surface tracking-tight text-balance">
+            Evacuation Planning &amp; Alerts
+          </h1>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty">These five practice routes follow mapped roads. They do not account for smoke, closures or traffic. Follow official guidance in an emergency.</p>
+</div>
+<div class="flex flex-wrap items-center gap-sm shrink-0">
+<a class="magnetic-btn inline-flex items-center gap-xs px-md py-sm bg-primary text-on-primary border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-on-primary-container transition-colors duration-state-change" href="#public-alert-panel">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">campaign</span>
+<span>Plan drill alert</span>
+</a>
+<button class="inline-flex items-center gap-xs px-md py-sm bg-surface-card text-on-surface-card border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-surface-secondary transition-colors duration-state-change" id="btn-recalc-routes" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">refresh</span>
+<span>Check routes</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Areas affected</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-fire-container text-on-fire-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-fire-container tabular-nums">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">Across the four map sectors.</p>
+</div>
+</article>
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Beyond 300 m</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-primary-container text-on-primary-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">directions</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-clear-corridors">—</p>
+<p class="font-body text-body-sm text-on-surface-muted text-balance">Routes farther from simulated fire and burned ground.</p>
+</div>
+</article>
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Affected Population</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-warning-container text-on-warning-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">groups</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">No verified population data.</p>
+</div>
+</article>
+<article class="bg-surface-card text-on-surface-card border border-border rounded p-lg flex flex-col justify-between gap-md h-full">
+<header class="flex items-center justify-between gap-sm">
+<h3 class="font-label text-label-md uppercase text-on-surface-muted">Shelter capacity</h3>
+<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-safe-container text-on-safe-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+</span>
+</header>
+<div class="flex flex-col gap-xs">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums">—</p>
+<p class="font-body text-body-sm text-on-surface-muted">No verified shelter inventory.</p>
+</div>
+</article>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-7 bg-surface-card border border-border-strong rounded p-md flex flex-col gap-md">
+<div class="flex flex-wrap items-center justify-between gap-sm pb-sm border-b border-border">
+<h2 class="font-headline text-title-sm text-on-surface inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm text-primary">map</span>
+              Evacuation Corridor &amp; Fire Perimeter Map
+            </h2>
+<div class="flex flex-wrap items-center gap-xs">
+<div class="inline-flex items-center gap-xs px-sm py-xs bg-surface border border-border rounded-sm">
+<span class="font-label text-label-sm uppercase text-on-surface">Endpoints</span>
+<button aria-checked="true" aria-label="Toggle training endpoints" class="squash-toggle-track" id="toggle-shelters" role="switch" type="button">
+<span aria-hidden="true" class="squash-toggle-thumb"></span>
+</button>
+</div>
+<div class="inline-flex items-center gap-xs px-sm py-xs bg-surface border border-border rounded-sm">
+<span class="font-label text-label-sm uppercase text-on-surface">Fire Risk</span>
+<button aria-checked="true" aria-label="Toggle fire risk perimeter" class="squash-toggle-track" id="toggle-fire-risk" role="switch" type="button">
+<span aria-hidden="true" class="squash-toggle-thumb"></span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-secondary border border-border rounded flex items-center justify-center p-sm">
+<div aria-label="Ooty evac map" class="map" id="evac-canvas" role="region"></div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-md pt-xs">
+<div class="flex flex-wrap items-center gap-md font-mono text-mono-sm text-on-surface">
+<span class="inline-flex items-center gap-xs"><span aria-hidden="true" class="w-4 h-1.5 bg-primary inline-block"></span>BEYOND 300 M</span>
+<span class="inline-flex items-center gap-xs"><span aria-hidden="true" class="w-4 h-1.5 bg-warning inline-block"></span>WITHIN 300 M</span>
+<span class="inline-flex items-center gap-xs"><span aria-hidden="true" class="w-4 h-1.5 bg-fire inline-block"></span>AT FIRE EDGE</span>
+<span class="inline-flex items-center gap-xs"><span aria-hidden="true" class="material-symbols-outlined text-[15px] text-primary">home_work</span>ENDPOINT</span>
+</div>
+<span class="font-mono text-mono-sm text-on-surface-muted">64 × 64 SECTOR</span>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col gap-md">
+<div class="bg-surface-card border border-border-strong rounded overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary border-b border-border">
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">Corridor</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">Status</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">ETA</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted" scope="col">Distance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border font-mono text-mono-sm tabular-nums" id="route-table-body">
+</tbody>
+</table>
+</div>
+<aside class="bg-dark-panel text-on-dark-panel border border-border-strong rounded p-lg flex flex-col gap-md">
+<header class="flex items-center justify-between border-b border-dark-panel-muted/30 pb-sm">
+<div>
+<span class="font-label text-label-sm uppercase text-dark-panel-muted">Selected Corridor Advisory</span>
+<h3 class="font-mono text-headline-md text-on-dark-panel tabular-nums" id="adv-route-name">—</h3>
+</div>
+<span class="px-sm py-xs bg-primary text-on-primary border border-border-strong rounded-sm font-mono text-mono-sm uppercase" id="adv-status-badge">—</span>
+</header>
+<p class="font-body text-body-sm text-on-dark-panel" id="adv-description">—</p>
+<dl class="grid grid-cols-2 gap-sm">
+<div class="bg-surface/10 p-sm border border-dark-panel-muted/30 rounded-sm">
+<dt class="font-label text-label-sm uppercase text-dark-panel-muted">Road Endpoint</dt>
+<dd class="font-body text-body-sm font-semibold text-on-dark-panel mt-xs" id="adv-shelter">—</dd>
+</div>
+<div class="bg-surface/10 p-sm border border-dark-panel-muted/30 rounded-sm">
+<dt class="font-label text-label-sm uppercase text-dark-panel-muted">Distance to fire or burned area</dt>
+<dd class="font-mono text-mono-md text-safe tabular-nums mt-xs" id="adv-clearance">—</dd>
+</div>
+</dl>
+</aside>
+</div>
+</div>
+</section><section class="scroll-mt-20 border-t border-border-strong pt-2xl flex flex-col gap-lg border-t border-border-strong pt-2xl scroll-mt-20" id="public-alert-panel">
+<header class="flex flex-col gap-xs">
+<h2 class="brush-highlight brush-olive-gold font-headline text-headline-lg text-on-surface">Public Alert Rehearsal</h2>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose">Rehearse an alert and save it to this scenario. No messages leave this workspace.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-6 bg-surface-card border border-border-strong rounded p-lg flex flex-col gap-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-sm uppercase text-on-surface-muted" for="alert-zone-select">Target Evacuation Zone</label>
+<select class="bg-surface border border-border-strong rounded-sm font-body text-body-sm px-sm py-sm text-on-surface" id="alert-zone-select">
+<option value="Northwest">Northwest</option>
+<option value="Northeast">Northeast</option>
+<option value="Southwest">Southwest</option>
+<option>Southeast</option><option value="All Sectors">All Sectors</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-sm uppercase text-on-surface-muted" for="alert-tier-select">Alert Tier</label>
+<select class="bg-surface border border-border-strong rounded-sm font-body text-body-sm px-sm py-sm text-on-surface" id="alert-tier-select">
+<option value="EVACUATE NOW">EVACUATE NOW (Mandatory)</option>
+<option value="EVACUATION WARNING">EVACUATION WARNING (Prepare)</option>
+<option value="SHELTER IN PLACE">SHELTER IN PLACE</option>
+<option value="ALL CLEAR">ALL CLEAR</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-sm uppercase text-on-surface-muted" for="alert-message-input">Drill message</label>
+<textarea class="bg-surface border border-border-strong rounded-sm font-body text-body-sm p-sm text-on-surface" id="alert-message-input" maxlength="480" placeholder="Write a drill message for this sector" rows="3"></textarea>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-md pt-sm border-t border-border">
+<div class="flex flex-wrap items-center gap-md font-label text-label-sm text-on-surface">
+<label class="inline-flex items-center gap-xs cursor-pointer">
+<input checked="" class="rounded-sm border-border-strong text-primary focus:ring-primary" type="checkbox"/>
+<span>SMS Broadcast</span>
+</label>
+<label class="inline-flex items-center gap-xs cursor-pointer">
+<input checked="" class="rounded-sm border-border-strong text-primary focus:ring-primary" type="checkbox"/>
+<span>Siren Network</span>
+</label>
+<label class="inline-flex items-center gap-xs cursor-pointer">
+<input class="rounded-sm border-border-strong text-primary focus:ring-primary" type="checkbox"/>
+<span>Emergency Radio</span>
+</label>
+</div>
+<button class="magnetic-btn inline-flex items-center gap-xs px-md py-sm bg-fire text-on-fire border border-border-strong rounded-sm font-label text-label-md uppercase hover:bg-fire-container hover:text-on-fire-container transition-colors duration-state-change" id="btn-send-alert" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm">campaign</span>
+<span>Save drill alert</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-6 bg-surface-card border border-border-strong rounded p-lg flex flex-col gap-md">
+<div class="flex items-center justify-between border-b border-border pb-sm">
+<h3 class="font-headline text-title-sm text-on-surface inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm text-on-fire-container">notifications_active</span>
+              Saved drill alerts
+            </h3>
+<span class="font-mono text-mono-sm text-on-surface-muted uppercase" id="alert-count-badge">No drills yet</span>
+</div>
+<div class="flex flex-col gap-sm" id="public-alert-feed"></div>
+</div>
+</div>
+</section><section class="scroll-mt-20 border-t border-border-strong pt-2xl flex flex-col gap-lg" id="evaluation">
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="flex flex-col gap-xs">
+<h2 class="brush-highlight brush-olive-gold font-headline text-headline-lg text-on-surface">Performance Evaluation</h2>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose">
+            <span id="outcome">Compare the same fire with and without automatic crew assignments.</span>
+          </p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="magnetic-btn px-md py-sm bg-primary text-on-primary border border-border-strong rounded-sm font-label text-label-sm uppercase" id="btn-toggle-eval-data" type="button">
+            Run Comparison
+          </button>
+</div>
+</header>
+<div class="bg-surface-card border border-border-strong rounded p-2xl text-center flex flex-col items-center gap-md" id="eval-empty-state">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-12 h-12 rounded bg-surface-secondary text-primary border border-border">
+<span class="material-symbols-outlined text-headline-md">analytics</span>
+</span>
+<h3 class="font-headline text-headline-md text-on-surface">Awaiting Scenario Comparison</h3>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose">Select Run Comparison to see how much land the fire reaches in three simulated hours.</p>
+</div>
+<div class="hidden flex-col gap-lg" id="eval-populated-view">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="bg-surface-card border border-border-strong rounded p-md flex flex-col gap-sm">
+<div class="flex items-center justify-between border-b border-border pb-sm">
+<h3 class="font-headline text-title-sm text-on-surface inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm text-on-fire-container">local_fire_department</span>
+                Without crews
+              </h3>
+<span class="font-mono text-mono-sm text-fire">NO INTERVENTION</span>
+</div>
+<div class="bg-surface-secondary border border-border rounded flex items-center justify-center p-sm">
+<div aria-label="Ooty eval map" class="map" id="eval-baseline-canvas" role="region"></div>
+</div>
+</div>
+<div class="bg-surface-card border border-border-strong rounded p-md flex flex-col gap-sm">
+<div class="flex items-center justify-between border-b border-border pb-sm">
+<h3 class="font-headline text-title-sm text-on-surface inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-title-sm text-primary">shield</span>
+                With crews
+              </h3>
+<span class="font-mono text-mono-sm text-primary">THE FIRELINE</span>
+</div>
+<div class="bg-surface-secondary border border-border rounded flex items-center justify-center p-sm">
+<div aria-label="Ooty eval map" class="map" id="eval-optimized-canvas" role="region"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-card border border-border-strong rounded overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary border-b border-border">
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Evaluation Metric</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Without crews</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">With crews</th>
+<th class="px-md py-sm font-label text-label-sm uppercase text-on-surface-muted">Comparison</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border font-mono text-mono-sm tabular-nums"></tbody>
+</table>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg" id="charts"></div>
+</div>
+<div class="line"><button class="secondary" id="export">Export run data</button><span class="small" id="past"></span></div></section>
+<section class="scroll-mt-20 border-t border-border-strong pt-2xl flex flex-col gap-lg" id="system">
+<header class="flex flex-col gap-xs">
+<h2 class="brush-highlight brush-forest-sage font-headline text-headline-lg text-on-surface">System Overview</h2>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose">
+          <span id="syncStatus" role="status">Checking workspace…</span>
+        </p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<article class="bg-surface-card border border-border rounded p-lg flex flex-col gap-sm">
+<div class="flex items-center gap-sm">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary-container text-on-primary-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+</span>
+<h3 class="font-headline text-title-sm text-on-surface">Fire risk outlook</h3>
+</div>
+<ul class="font-body text-body-sm text-on-surface-muted flex flex-col gap-xs">
+<li>See where fire could spread next</li>
+<li>Check which areas are vulnerable</li>
+</ul>
+</article>
+<article class="bg-surface-card border border-border rounded p-lg flex flex-col gap-sm">
+<div class="flex items-center gap-sm">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-fire-container text-on-fire-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+</span>
+<h3 class="font-headline text-title-sm text-on-surface">Wildfire Simulation</h3>
+</div>
+<ul class="font-body text-body-sm text-on-surface-muted flex flex-col gap-xs">
+<li>Explore the Ooty map</li>
+<li>Follow the fire in 10-minute steps</li>
+</ul>
+</article>
+<article class="bg-surface-card border border-border rounded p-lg flex flex-col gap-sm">
+<div class="flex items-center gap-sm">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-safe-container text-on-safe-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[18px]">fire_truck</span>
+</span>
+<h3 class="font-headline text-title-sm text-on-surface">Firefighting Operations</h3>
+</div>
+<ul class="font-body text-body-sm text-on-surface-muted flex flex-col gap-xs">
+<li>See crew locations and travel distances</li>
+<li>Check who is working or resting</li>
+</ul>
+</article>
+<article class="bg-surface-card border border-border rounded p-lg flex flex-col gap-sm">
+<div class="flex items-center gap-sm">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-warning-container text-on-warning-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</span>
+<h3 class="font-headline text-title-sm text-on-surface">Resource Optimization</h3>
+</div>
+<ul class="font-body text-body-sm text-on-surface-muted flex flex-col gap-xs">
+<li>Find high-risk locations</li>
+<li>Assign crews to build firebreaks</li>
+</ul>
+</article>
+<article class="bg-surface-card border border-border rounded p-lg flex flex-col gap-sm">
+<div class="flex items-center gap-sm">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-secondary text-on-surface border border-border shrink-0">
+<span class="material-symbols-outlined text-[18px]">map</span>
+</span>
+<h3 class="font-headline text-title-sm text-on-surface">Map layers</h3>
+</div>
+<ul class="font-body text-body-sm text-on-surface-muted flex flex-col gap-xs">
+<li>View terrain and satellite heat signals</li>
+<li>Replay fire spread and crew movements</li>
+</ul>
+</article>
+<article class="bg-surface-card border border-border rounded p-lg flex flex-col gap-sm">
+<div class="flex items-center gap-sm">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary-container text-on-primary-container border border-border shrink-0">
+<span class="material-symbols-outlined text-[18px]">monitoring</span>
+</span>
+<h3 class="font-headline text-title-sm text-on-surface">Performance Evaluation</h3>
+</div>
+<ul class="font-body text-body-sm text-on-surface-muted flex flex-col gap-xs">
+<li>Compare runs with and without crews</li>
+<li>Check the area affected and time taken</li>
+</ul>
+</article>
+</div>
+<div class="bg-dark-panel text-on-dark-panel border border-border-strong rounded p-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<div>
+<span class="font-label text-label-sm uppercase text-dark-panel-muted">Simulation status</span>
+<p class="font-mono text-mono-md text-safe mt-xs">—</p>
+</div>
+<div>
+<span class="font-label text-label-sm uppercase text-dark-panel-muted">Map coverage</span>
+<p class="font-mono text-mono-md text-on-dark-panel mt-xs">—</p>
+</div>
+<div>
+<span class="font-label text-label-sm uppercase text-dark-panel-muted">Fire risk outlook</span>
+<p class="font-mono text-mono-md text-safe mt-xs">—</p>
+</div>
+<div>
+<span class="font-label text-label-sm uppercase text-dark-panel-muted">Firefighting Operations</span>
+<p class="font-mono text-mono-md text-on-dark-panel mt-xs">—</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-border-strong bg-surface-secondary py-lg px-md lg:px-xl">
+<div class="max-w-7xl mx-auto flex items-center justify-between font-mono text-mono-sm text-on-surface-muted">
+<span class="inline-flex items-center gap-xs">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary">shield</span>
+<span>THE FIRELINE</span>
+</span>
+</div>
+</footer>
+</div><dialog id="dialog"><h2 id="title"></h2><div id="message"></div><div class="line" id="choices"></div></dialog></body></html>

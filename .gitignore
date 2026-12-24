@@ -1,0 +1,16 @@
+node_modules
+dist
+*.sqlite*
+*.db*
+*.log
+__pycache__
+.env*
+assets.json
+*.secret
+
+!.env.example
+.firebase
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+*.pem

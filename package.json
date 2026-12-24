@@ -1,0 +1,26 @@
+{
+  "name": "fireline-ooty-firebase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node test.mjs && node scenarios.mjs && node planner-test.mjs",
+    "scenarios": "node scenarios.mjs",
+    "setup": "node setup.mjs",
+    "role": "node role.mjs",
+    "test:firebase": "node firebase-test.mjs",
+    "start:emulator": "node server.mjs --emulator",
+    "local": "node local.mjs",
+    "benchmark": "node bench.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "firebase": "13.5.1",
+    "firebase-admin": "14.7.0"
+  }
+}

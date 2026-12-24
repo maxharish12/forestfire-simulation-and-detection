@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "fireline": {
+      "workspaces": {
+        "$uid": {
+          "version": { ".read": "auth != null && auth.uid === $uid" }
+        }
+      }
+    }
+  }
+}
