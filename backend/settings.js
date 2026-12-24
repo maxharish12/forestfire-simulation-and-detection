@@ -1,6 +1,8 @@
-import { existsSync, readFileSync } from "node:fs";
-import { resolve, relative, isAbsolute } from "node:path";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import project from "./firebase-project.json" with { type: "json" };
+export const linkedProject = Object.freeze(project);
 export const root = fileURLToPath(new URL("../", import.meta.url));
 export function readSettings(env, emulate = false) {
   if (emulate) {
@@ -15,9 +17,12 @@ export function readSettings(env, emulate = false) {
   }
   if (env.FIREBASE_AUTH_EMULATOR_HOST || env.FIREBASE_DATABASE_EMULATOR_HOST)
     throw Error("Unset emulator variables before starting cloud mode.");
-  const projectId = env.FIREBASE_PROJECT_ID?.trim(),
+  const projectId = env.FIREBASE_PROJECT_ID?.trim() || linkedProject.projectId,
+    linked = projectId === linkedProject.projectId,
     apiKey = env.FIREBASE_WEB_API_KEY?.trim(),
-    databaseURL = env.FIREBASE_DATABASE_URL?.trim().replace(/\/+$/, "");
+    databaseURL =
+      env.FIREBASE_DATABASE_URL?.trim().replace(/\/+$/, "") ||
+      (linked ? linkedProject.databaseURL : "");
   if (!projectId || !apiKey || !databaseURL)
     throw Error(
       "Firebase is not connected yet. Run npm run setup first. See README.md.",
@@ -32,13 +37,33 @@ export function readSettings(env, emulate = false) {
     throw Error("Enter the HTTPS root URL shown in Realtime Database.");
   if (!/^[A-Za-z0-9_-]{24,}$/.test(apiKey))
     throw Error("Check the Web API key from project settings.");
-  const filename = env.GOOGLE_APPLICATION_CREDENTIALS;
+  if (
+    linked &&
+    (linkedProject.databaseURL
+      ? databaseURL !== linkedProject.databaseURL
+      : !databaseURL.startsWith("https://" + projectId + "-default-rtdb."))
+  )
+    throw Error("The database URL does not match the linked Fireline project.");
+  checkAdminFile(env.GOOGLE_APPLICATION_CREDENTIALS, projectId);
+  return {
+    emulate: false,
+    projectId,
+    apiKey,
+    databaseURL,
+    authDomain: linked
+      ? linkedProject.authDomain
+      : projectId + ".firebaseapp.com",
+    ...(linked ? { appId: linkedProject.appId } : {}),
+  };
+}
+
+export function checkAdminFile(filename, projectId) {
   if (!filename || !isAbsolute(filename) || !existsSync(filename))
     throw Error(
       "Choose an absolute path to the service account JSON outside the project folder.",
     );
-  const rel = relative(root, resolve(filename));
-  if (!rel.startsWith("..") && !isAbsolute(rel))
+  const rel = relative(realpathSync(root), realpathSync(filename));
+  if (!rel.startsWith(".." + sep) && !isAbsolute(rel))
     throw Error(
       "Move your service account JSON outside Fireline and update its path.",
     );
@@ -57,11 +82,4 @@ export function readSettings(env, emulate = false) {
     throw Error(
       "Select the Firebase Admin service account file for this project.",
     );
-  return {
-    emulate: false,
-    projectId,
-    apiKey,
-    databaseURL,
-    authDomain: projectId + ".firebaseapp.com",
-  };
 }

@@ -10,14 +10,14 @@ See PLANNING.md for a short walkthrough and the 60-run benchmark. In the dashboa
 
 With Node.js 24 LTS installed, double-click Start-Local.cmd on Windows or run `node local.mjs` and visit http://127.0.0.1:3001. This mode needs no package installation. The trained model, 100-run ensemble, adaptive crews, comparisons, map and sign-in work locally. Weather and satellite checks require a connection. Sign up separately, keep the recovery key private, and keep fireline.sqlite on this computer. To give a local account command access, stop the server, run `node local.mjs promote YOUR_EMAIL`, restart and use the code printed in the terminal. The local database and Firebase remain separate. There is no automatic upload or merging of local data.
 
-## Connect your Firebase project once
+## Start with Fireline Web
 
-1. Install Node.js 24 LTS. In Antigravity open the extracted **Fireline** folder containing package.json. Use the integrated terminal for the commands below.
-2. In the [Firebase console](https://console.firebase.google.com/), choose a dedicated project. In **Authentication → Sign-in method** enable **Email/Password** and save. Email link sign-in is optional and unused here.
-3. Open **Realtime Database** and create the default database in **locked mode**. Copy its HTTPS URL. In its **Rules** tab paste the full contents of **database.rules.json** from this folder and publish. Only use this replacement on a dedicated, empty database. For an existing shared database, merge the fireline branch with its existing rules and remove any broader grants that expose it. Parent grants also apply to child paths.
-4. Open **Project settings → General**. Register a web app using the web icon if necessary. Copy the project ID and the web app's apiKey. Use the same project for Authentication, the database, and the Admin SDK.
-5. From **Project settings → Service accounts → Firebase Admin SDK**, obtain the service account JSON using an account you control. Save it outside this project, for example in a private folder under your Windows home directory. Keep it out of Git, the web folder, uploads, shared archives and chat. Only your local Node process needs it.
-6. In the terminal run the following commands one at a time.
+This repository links to [fireline-70f89](https://console.firebase.google.com/project/fireline-70f89/overview). The registered app is **Fireline Web**. Email/Password is enabled. The Firebase CLI reads the project from `.firebaserc`. The backend reads the public app identifiers from `backend/firebase-project.json`.
+
+1. Install Node.js 24 LTS and open the repository folder in Antigravity.
+2. Check [Realtime Database](https://console.firebase.google.com/project/fireline-70f89/database). If it has not been created yet, choose a permanent region and create the default database in **locked mode**. Setup looks up the default database automatically. If prompted, copy its HTTPS root URL. On the new database, publish the contents of `database.rules.json` in the Rules tab. Do not overwrite unrelated rules on a shared database. The browser can listen only to its signed-in user's workspace version. All writes and full workspace reads go through the authenticated backend.
+3. Use an existing Admin service account JSON for this project or obtain one privately from [Service accounts](https://console.firebase.google.com/project/fireline-70f89/settings/serviceaccounts/adminsdk). Keep it in a private folder outside the repository, such as `C:/Users/YourName/FirelineKeys/admin.json`. Never post the file or its contents in chat, Git, a web folder or shared archives.
+4. On Windows, double-click **Start-Fireline.cmd**. Alternatively run these commands in the integrated terminal.
 
 ```sh
 npm ci
@@ -25,9 +25,9 @@ npm run setup
 npm start
 ```
 
-The setup command asks for the project ID, database URL, web API key and the **file path** of the Admin JSON. It saves a local .env file. You can alternatively copy .env.example to .env and edit it. On Windows use an absolute path such as C:/Users/YourName/FirelineKeys/admin.json. To change an existing connection, edit .env and restart. The web API key is part of the browser configuration. The service-account file and its path stay on the server.
+Setup requests the **path** to the Admin JSON and uses the registered app ID to retrieve its web API key from Firebase. If the account cannot read web settings, copy only the `apiKey` value from [Project settings → General → Fireline Web](https://console.firebase.google.com/project/fireline-70f89/settings/general) into the local prompt. The web key goes to the browser. Admin credentials stay on the backend. Setup never overwrites an existing `.env`. If you already have one, check it against `.env.example` before restarting. To use a separate Firebase project, supply its own project ID, database URL, web key and Admin path together in `.env`. For CLI operations on another project always specify `--project` explicitly.
 
-Open [THE FIRELINE](http://127.0.0.1:3000). On Windows you can instead double-click **Start-Fireline.cmd** after steps 1–5. The launcher installs dependencies on first use, asks for configuration, then opens the site. Keep the terminal open. Stop it with Ctrl+C.
+Open [THE FIRELINE](http://127.0.0.1:3000). Keep the terminal open. Stop the server with Ctrl+C.
 
 ## Sign in and verify sync
 
