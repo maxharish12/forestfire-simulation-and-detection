@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { advance, config, initial, threshold } from "./backend/engine.js";
+import { advance, config, initial, threshold } from "../backend/engine.js";
 
 // Expected labels and totals are fixed regression references. Predictions come from engine.js.
 // Each row contains the five inputs, three cell IDs in high/moderate/lower order,

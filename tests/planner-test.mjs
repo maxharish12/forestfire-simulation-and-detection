@@ -6,9 +6,9 @@ import {
   config,
   evaluate,
   dist,
-} from "./backend/engine.js";
-import { ensemble } from "./backend/ensemble.js";
-import { issue } from "./backend/api.js";
+} from "../backend/engine.js";
+import { ensemble } from "../backend/ensemble.js";
+import { issue } from "../backend/api.js";
 import { readFileSync } from "node:fs";
 import { Readable } from "node:stream";
 import { randomUUID } from "node:crypto";
@@ -95,7 +95,7 @@ console.log(
 );
 process.env.FIRELINE_DB = ":memory:";
 process.env.FIRELINE_TEST = "1";
-const { handle } = await import("./local.mjs");
+const { handle } = await import("../local.mjs");
 let cookie = "";
 async function req(path, data, status = 200) {
   const message = Readable.from(data ? [JSON.stringify(data)] : []);

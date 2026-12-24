@@ -16,3 +16,8 @@ assets.json
 *.pem
 .vercel
 admin.json
+
+# Local Python environments and map generation files
+.venv/
+/map3
+/geo.png

@@ -6,8 +6,8 @@ import {
   linkedProject,
   readSettings,
   root,
-} from "./backend/settings.js";
-import { fetchWebKey } from "./backend/web-config.js";
+} from "../backend/settings.js";
+import { fetchWebKey } from "../backend/web-config.js";
 process.chdir(root);
 if (existsSync(".env")) {
   console.log("Configuration already exists. Edit .env to make changes.");

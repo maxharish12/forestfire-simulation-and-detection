@@ -8,11 +8,11 @@ import {
   features,
   around,
   predict,
-} from "./backend/engine.js";
-import { explainCell, explainScore } from "./backend/explain.js";
-import { highestRisk } from "./web/insights.js";
-import { service } from "./backend/api.js";
-import { handle } from "./api/index.js";
+} from "../backend/engine.js";
+import { explainCell, explainScore } from "../backend/explain.js";
+import { highestRisk } from "../web/insights.js";
+import { service } from "../backend/api.js";
+import { handle } from "../api/index.js";
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-10, a + " vs " + b);
 const run = initial();
 const first = run.frames[0],
@@ -116,10 +116,10 @@ console.log(
 );
 
 // Exercise the panel bindings without a live account or browser service.
-const { mountInsights } = await import("./web/insights.js");
+const { mountInsights } = await import("../web/insights.js");
 const { readFileSync } = await import("node:fs");
 const markup = readFileSync(
-  new URL("./web/index.html", import.meta.url),
+  new URL("../web/index.html", import.meta.url),
   "utf8",
 );
 const nodes = new Map();

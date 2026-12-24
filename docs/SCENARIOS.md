@@ -7,7 +7,7 @@ Run `npm run scenarios` in the Fireline folder to check all five scenarios witho
 Export your run first if you want to keep a copy. Applying a new scenario replaces your current simulation, dispatches and drill messages. You can also use a separate test account.
 
 1. Open Live Wildfire Simulation. The prediction fields are above the map.
-2. Enter one row below. Wind travels toward the stated angle, clockwise from north. Keep these values fixed and leave automatic crew assignments on.
+2. Enter one row below. Wind travels toward the stated angle, clockwise from north. Keep these values fixed and use Perimeter crews. Leave spot fires and automatic wind updates off.
 3. Select Apply new scenario, then Apply settings. Stay at step 0 of 18.
 4. Enable Fire Spread Risk. Enter each cell ID in the search field and click Find. Compare the Fire Spread Risk label in Selected location with the table.
 5. Scroll to Fire risk outlook to compare the three area totals. Press Step Forward once and check the last table.

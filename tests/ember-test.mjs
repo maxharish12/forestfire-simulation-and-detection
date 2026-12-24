@@ -6,10 +6,10 @@ import {
   config,
   advance,
   dist,
-} from "./backend/engine.js";
-import { ensemble, samples, horizon } from "./backend/ensemble.js";
-import { emberForecast, trials, trialSeed } from "./web/embers.js";
-import { issue } from "./backend/api.js";
+} from "../backend/engine.js";
+import { ensemble, samples, horizon } from "../backend/ensemble.js";
+import { emberForecast, trials, trialSeed } from "../web/embers.js";
+import { issue } from "../backend/api.js";
 const { cells } = terrain,
   c = config({ spotting: true }),
   frame = initial().frames[0];
@@ -112,4 +112,18 @@ assert.deepEqual(
 );
 console.log(
   "PASS ember-enabled two-hour forecast matches 100 independent engine runs",
+);
+
+// The illustrated README case uses spotting. Keep it separate from the 60 runs.
+assert.deepEqual(snapshot.counts[1956].slice(0, 2), [100, 79]);
+const demo = initial(c);
+issue(demo, { action: "adaptive" }, "operator");
+issue(demo, { action: "compare" }, "operator");
+const { base, standardArea, opt } = demo.comparison;
+assert.deepEqual(
+  [base.area.at(-1), standardArea, opt.area.at(-1)],
+  [507, 342, 268],
+);
+console.log(
+  "PASS Ooty example with spot fires, 507 / 342 / 268 affected hectares",
 );

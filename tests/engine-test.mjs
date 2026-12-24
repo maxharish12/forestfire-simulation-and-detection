@@ -9,9 +9,9 @@ import {
   evaluate,
   predict,
   features,
-} from "./backend/engine.js";
-import { issue, parseWeather } from "./backend/api.js";
-import check from "./backend/check.json" with { type: "json" };
+} from "../backend/engine.js";
+import { issue, parseWeather } from "../backend/api.js";
+import check from "./fixtures/spread-scores.json" with { type: "json" };
 
 const error = Math.max(...check.map(([x, y]) => Math.abs(predict(x) - y)));
 console.log("Prediction checks", check.length, "max difference", error);

@@ -18,8 +18,8 @@ import {
   get,
   set,
 } from "firebase/database";
-import { handle } from "./api/index.js";
-import { start } from "./server.mjs";
+import { handle } from "../api/index.js";
+import { start } from "../server.mjs";
 const timeout = setTimeout(() => {
   console.error("Timed out. Start both emulators first.");
   process.exit(1);

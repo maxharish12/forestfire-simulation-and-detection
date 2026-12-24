@@ -1,4 +1,4 @@
-import { connect } from "./backend/cloud.js";
+import { connect } from "../backend/cloud.js";
 const [role, uid] = process.argv.slice(2);
 if (
   !["command", "operator"].includes(role) ||

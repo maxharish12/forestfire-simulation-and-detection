@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { linkedProject, readSettings } from "./backend/settings.js";
-import { fetchWebKey } from "./backend/web-config.js";
+import { linkedProject, readSettings } from "../backend/settings.js";
+import { fetchWebKey } from "../backend/web-config.js";
 
 const project = linkedProject;
-const cli = JSON.parse(readFileSync(new URL("./.firebaserc", import.meta.url)));
+const cli = JSON.parse(readFileSync(new URL("../.firebaserc", import.meta.url)));
 assert.equal(cli.projects.default, project.projectId);
 assert.equal(project.authDomain, project.projectId + ".firebaseapp.com");
 const key = "local-test-placeholder-for-web-config";
@@ -42,7 +42,7 @@ assert.equal(
     "-default-rtdb.asia-southeast1.firebasedatabase.app",
 );
 const example = readFileSync(
-  new URL("./.env.example", import.meta.url),
+  new URL("../.env.example", import.meta.url),
   "utf8",
 );
 assert.ok(

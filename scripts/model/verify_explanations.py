@@ -3,6 +3,7 @@
 Run with the pinned export dependencies and the trusted model supplied for Fireline.
 No training data, network calls or model changes are required.
 """
+
 from itertools import permutations
 import json
 from pathlib import Path
@@ -12,11 +13,11 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "fireline_ml_handoff"))
 import ml_inference as ml
 
-model = ml.load_model()
+model = ml.load_model(str(ROOT / "fireline_ml_handoff/propagation_pipeline_v2.pkl"))
 model[-1].n_jobs = 1
 trees = [est.tree_ for est in model[-1].estimators_]
 
@@ -38,7 +39,9 @@ def reference(x):
             if feature in known:
                 return walk(t, left if x[feature] <= t.threshold[node] else right)
             weights = t.weighted_n_node_samples
-            return (walk(t, left)*weights[left] + walk(t, right)*weights[right]) / weights[node]
+            return (
+                walk(t, left) * weights[left] + walk(t, right) * weights[right]
+            ) / weights[node]
 
         memo[known] = np.mean([walk(tree, 0) for tree in trees])
         return memo[known]
@@ -68,8 +71,9 @@ for (const [origin,speed,bearing,cell] of [
 }
 console.log(JSON.stringify(out));
 """
-rows = json.loads(subprocess.check_output(
-    ["node", "--input-type=module", "-e", script], cwd=ROOT))
+rows = json.loads(
+    subprocess.check_output(["node", "--input-type=module", "-e", script], cwd=ROOT)
+)
 features = pd.DataFrame([r["inputs"] for r in rows], columns=ml.FEATURE_COLUMNS)
 scores = ml.predict_cell_spread(model, features)
 errors = []
@@ -78,8 +82,16 @@ for row, score in zip(rows, scores):
     if inputs[1] == 0:
         inputs[1] = 1e-6
     baseline, contributions = reference(inputs)
-    errors.extend(abs(np.r_[score, baseline, contributions] -
-                      np.r_[row["score"], row["baseline"], row["contributions"]]))
+    errors.extend(
+        abs(
+            np.r_[score, baseline, contributions]
+            - np.r_[row["score"], row["baseline"], row["contributions"]]
+        )
+    )
 assert max(errors) < 1e-10, max(errors)
-print("PASS original Random Forest vs hosted SHAP,", len(rows),
-      "cells, 120 orderings each, max error", max(errors))
+print(
+    "PASS original Random Forest vs hosted SHAP,",
+    len(rows),
+    "cells, 120 orderings each, max error",
+    max(errors),
+)

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { handle } from "./api/index.js";
-import { connectHosted } from "./backend/cloud.js";
-import { linkedProject } from "./backend/settings.js";
+import { handle } from "../api/index.js";
+import { connectHosted } from "../backend/cloud.js";
+import { linkedProject } from "../backend/settings.js";
 await assert.rejects(connectHosted({}), /Invalid/);
 await assert.rejects(
   connectHosted({

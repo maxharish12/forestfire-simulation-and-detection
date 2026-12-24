@@ -13,3 +13,12 @@ node_modules
 dist
 fireline_ml_handoff/*.pkl
 fireline_ml_handoff/*.joblib
+
+docs/
+benchmarks/
+tests/
+scripts/model/
+scripts/map/
+.venv/
+map3
+geo.png

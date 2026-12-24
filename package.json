@@ -7,17 +7,20 @@
     "node": "24.x"
   },
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node scripts/build.mjs",
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
-    "test": "node settings-test.mjs && node test.mjs && node scenarios.mjs && node planner-test.mjs && node explanation-test.mjs && node ember-test.mjs",
-    "scenarios": "node scenarios.mjs",
-    "setup": "node setup.mjs",
-    "role": "node role.mjs",
-    "test:firebase": "node firebase-test.mjs",
+    "test": "node tests/terrain-test.mjs && node tests/settings-test.mjs && node tests/engine-test.mjs && node tests/scenarios.mjs && node tests/planner-test.mjs && node tests/explanation-test.mjs && node tests/ember-test.mjs",
+    "scenarios": "node tests/scenarios.mjs",
+    "setup": "node scripts/setup.mjs",
+    "role": "node scripts/role.mjs",
+    "test:firebase": "node tests/firebase-test.mjs",
     "start:emulator": "node server.mjs --emulator",
     "local": "node local.mjs",
-    "benchmark": "node bench.mjs"
+    "benchmark": "node benchmarks/run.mjs",
+    "benchmark:verify": "node benchmarks/run.mjs 10 --verify",
+    "test:hosted": "node tests/hosted-test.mjs",
+    "check": "npm test && npm run build && npm run test:hosted"
   },
   "dependencies": {
     "esbuild": "0.28.2",
