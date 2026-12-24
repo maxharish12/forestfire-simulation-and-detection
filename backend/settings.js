@@ -37,12 +37,7 @@ export function readSettings(env, emulate = false) {
     throw Error("Enter the HTTPS root URL shown in Realtime Database.");
   if (!/^[A-Za-z0-9_-]{24,}$/.test(apiKey))
     throw Error("Check the Web API key from project settings.");
-  if (
-    linked &&
-    (linkedProject.databaseURL
-      ? databaseURL !== linkedProject.databaseURL
-      : !databaseURL.startsWith("https://" + projectId + "-default-rtdb."))
-  )
+  if (linked && databaseURL !== linkedProject.databaseURL)
     throw Error("The database URL does not match the linked Fireline project.");
   checkAdminFile(env.GOOGLE_APPLICATION_CREDENTIALS, projectId);
   return {

@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { linkedProject, readSettings } from "./backend/settings.js";
-import { fetchWebKey, fetchDatabaseURL } from "./backend/web-config.js";
+import { fetchWebKey } from "./backend/web-config.js";
 
 const project = linkedProject;
 const cli = JSON.parse(readFileSync(new URL("./.firebaserc", import.meta.url)));
@@ -35,36 +35,20 @@ await assert.rejects(
   fetchWebKey(credential, async () => new Response(null, { status: 403 })),
   /unavailable/,
 );
-const instance = {
-  project: "projects/" + project.appId.split(":")[1],
-  type: "DEFAULT_DATABASE",
-  state: "ACTIVE",
-  databaseUrl: project.projectId + "-default-rtdb.firebaseio.com",
-};
-const databaseLookup = (instances) =>
-  fetchDatabaseURL(credential, async (url, options) => {
-    assert.equal(
-      url,
-      "https://firebasedatabase.googleapis.com/v1beta/" +
-        instance.project +
-        "/locations/-/instances",
-    );
-    assert.equal(options.redirect, "error");
-    return Response.json({ instances });
-  });
 assert.equal(
-  await databaseLookup([
-    { ...instance, type: "USER_DATABASE", databaseUrl: "other" },
-    instance,
-  ]),
-  "https://" + instance.databaseUrl,
+  project.databaseURL,
+  "https://" +
+    project.projectId +
+    "-default-rtdb.asia-southeast1.firebasedatabase.app",
 );
-await assert.rejects(
-  databaseLookup([
-    { ...instance, state: "DISABLED" },
-    { ...instance, project: "projects/123" },
-  ]),
-  /No active/,
+const example = readFileSync(
+  new URL("./.env.example", import.meta.url),
+  "utf8",
+);
+assert.ok(
+  example
+    .split(/\r?\n/)
+    .includes("FIREBASE_DATABASE_URL=" + project.databaseURL),
 );
 const dir = mkdtempSync(join(tmpdir(), "fireline-settings-"));
 try {
@@ -85,11 +69,8 @@ try {
     GOOGLE_APPLICATION_CREDENTIALS: file,
     FIREBASE_WEB_API_KEY: key,
   };
-  if (!project.databaseURL)
-    env.FIREBASE_DATABASE_URL = "https://" + instance.databaseUrl;
   assert.deepEqual(readSettings(env), {
     ...project,
-    databaseURL: project.databaseURL || env.FIREBASE_DATABASE_URL,
     apiKey: key,
     emulate: false,
   });
@@ -108,6 +89,15 @@ try {
       readSettings({
         ...env,
         FIREBASE_DATABASE_URL: "https://other.firebaseio.com",
+      }),
+    /does not match/,
+  );
+  assert.throws(
+    () =>
+      readSettings({
+        ...env,
+        FIREBASE_DATABASE_URL:
+          "https://" + project.projectId + "-default-rtdb.firebaseio.com",
       }),
     /does not match/,
   );

@@ -7,7 +7,7 @@ import {
   readSettings,
   root,
 } from "./backend/settings.js";
-import { fetchWebKey, fetchDatabaseURL } from "./backend/web-config.js";
+import { fetchWebKey } from "./backend/web-config.js";
 process.chdir(root);
 if (existsSync(".env")) {
   console.log("Configuration already exists. Edit .env to make changes.");
@@ -42,21 +42,9 @@ try {
       webKey = await ask("Web API key (apiKey)");
     }
   }
-  let databaseURL =
-    linkedProject.databaseURL || process.env.FIREBASE_DATABASE_URL?.trim();
-  if (!databaseURL) {
-    try {
-      databaseURL = await fetchDatabaseURL(applicationDefault());
-    } catch {
-      console.log(
-        "Could not look up the default database. Check Realtime Database in fireline-70f89.",
-      );
-      databaseURL = await ask("Realtime Database URL");
-    }
-  }
   const entries = {
     FIREBASE_PROJECT_ID: linkedProject.projectId,
-    FIREBASE_DATABASE_URL: databaseURL,
+    FIREBASE_DATABASE_URL: linkedProject.databaseURL,
     FIREBASE_WEB_API_KEY: webKey,
     GOOGLE_APPLICATION_CREDENTIALS: filename,
   };
